@@ -49,6 +49,19 @@ used only by the server's allowlisted proxy. The browser talks only to its own o
 Security Policy (no inline scripts, no eval, no third-party origins except GitHub avatars). Logs redact tokens,
 cookies and gist content.
 
+## Contributing and security
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Report security problems privately: [SECURITY.md](SECURITY.md).
+
+## License
+
+SnipSpaces is open source under the [GNU AGPL v3.0](LICENSE) (version 3 only).
+Copyright (C) 2026 Shubhashish Chakraborty. If you change it and let others use your version over a network,
+you must offer them its source code.
+
+The name "SnipSpaces", its logo (`apps/web/public/brand/`) and the photos in `apps/web/public/team/` are **not**
+covered by this license. Please use your own name and logo for your own version.
+
 ## Attribution
 
 Icons: [Codicons](https://github.com/microsoft/vscode-codicons) by Microsoft, licensed

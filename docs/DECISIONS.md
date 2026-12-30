@@ -549,3 +549,13 @@ closes. The file name comes first because browsers cut the end off. Folders are 
 them, and the title would grow long); the gist name is cut at 50 characters. The title is only set in the
 visitor's own browser: nothing is sent, so Privacy needs no change (the browser's history keeps titles locally,
 as for any site). Logic: `lib/page-title.ts`; wiring: `features/use-page-title.ts`.
+
+## D-078 Open source under AGPL-3.0-only (2026-12-30, decided by the human)
+
+SnipSpaces asks people for write access to their gists, so anyone should be able to read what it does with it.
+AGPL was chosen over MIT because a changed version offered over a network must share its source. "Version 3
+only", so a later version of the license does not apply by itself. The name, logo and photos are not licensed.
+
+No contributor agreement for now (the human's choice): contributions come in under the same license, so changing
+the license later would need each contributor's permission. Look at this again before merging the first
+outside contribution. A "Source code" link in the app waits until the repository is public.

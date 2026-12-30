@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "description": "A real workspace for your GitHub Gists.",
-  "license": "UNLICENSED",
+  "license": "AGPL-3.0-only",
   "type": "module",
   "packageManager": "pnpm@11.29.0",
   "engines": {
