@@ -2,7 +2,7 @@
 
 SnipSpaces is a browser-based, VS Code-style workspace for GitHub Gists. Users sign in with GitHub, see their gists in an explorer tree, edit them in a Monaco editor with tabs, and everything is cached locally so the GitHub API limit is never a problem.
 
-This file is the standing rulebook. The full product spec lives in `../BUILD_PROMPT.md`, in the parent folder of this repo. That parent folder is deliberately not git-tracked: it holds the spec and anything else that must never be committed. Do not copy the spec into the repo (see `docs/DECISIONS.md` D-001). If this file and the spec ever disagree, stop and ask the human.
+This file is the standing rulebook. The full product spec lives in `../DOCS/BUILD_PROMPT.md`, in the `DOCS` folder next to this repo. The parent folder is deliberately not git-tracked: it holds the spec and anything else that must never be committed. Do not copy the spec into the repo (see `docs/DECISIONS.md` D-001). If this file and the spec ever disagree, stop and ask the human.
 
 The product was renamed from "Gistory" to **SnipSpaces** after the spec was written (decided by the human, `docs/DECISIONS.md` D-045). Wherever the spec says Gistory / `gistory`, read SnipSpaces / `snipspaces`. The local folder keeps the old name.
 
@@ -60,6 +60,12 @@ These are in the parent folder, next to this repo, and are not git-tracked. Do n
 - Secrets live in `.env` (git-ignored) or, live, in Cloudflare's dashboard. Only `.env.example` is committed. Validate env with zod at boot and fail fast.
 - Cloudflare's invocation logs stay off (they record query strings), and `logger.ts` imports `pino/pino.js`, never `pino` (the browser build does not redact) (D-061).
 
+### Live address and deployment
+
+- The app accepts one address only: `APP_URL` in `wrangler.jsonc` sets both the sign-in redirect URI and the Origin check. Before changing it, add `<new address>/api/auth/callback` to the live GitHub OAuth app, and keep the old one there until the new code is live (D-077).
+- Drafts, settings and the gist cache belong to one address (browser storage) and do not move with the domain. Warn the human, so people can save to GitHub first.
+- `snipspaces.dev` is a Custom Domain set in the Cloudflare dashboard. Do not add `routes` to `wrangler.jsonc` without listing it there, and keep `/` in `run_worker_first`: the old `workers.dev` address needs it to forward its front page.
+
 ### GitHub API etiquette (the project's core promise is "never hit the limit")
 
 - One serial queue for all REST calls. No concurrent API requests. At least 1 second between write requests.
@@ -113,17 +119,19 @@ These are in the parent folder, next to this repo, and are not git-tracked. Do n
 - Unit: description parser, secret scanner, rate limiter, sync reconciliation, cookie crypto, proxy allowlist. These need thorough tests including edge cases.
 - Component: explorer tree, tabs, command palette, dialogs.
 - E2E (Playwright, against mock GitHub): login, load gists, open file, edit, save, conflict, create, delete, search, rate-limit banner. Every test fails on an uncaught page error or a CSP violation.
+- After changing `wrangler.jsonc` or `apps/api/src/worker-handler.ts`, run `pnpm e2e:cloudflare`: `pnpm check` runs no browser tests.
 - A bug fix starts with a failing test.
 
 ## Git workflow
 
+- The human runs every git command. Never run one, not even a read-only one: write out the exact commands, in order, and say what each does.
 - Conventional Commits (`feat:`, `fix:`, `chore:`, `docs:`, `test:`, `refactor:`).
-- Small, focused commits. Work phase by phase as defined in `../BUILD_PROMPT.md`; do not start the next phase while `pnpm check` fails.
+- Small, focused commits. Work phase by phase as defined in `../DOCS/BUILD_PROMPT.md`; do not start the next phase while `pnpm check` fails.
 - Never commit `.env`, tokens, or fixtures containing real gist data.
 
 ## Working agreement
 
-- Read `../BUILD_PROMPT.md` before starting. Write `docs/ARCHITECTURE.md` and `docs/DECISIONS.md` first, then build.
+- Read `../DOCS/BUILD_PROMPT.md` before starting. Write `docs/ARCHITECTURE.md` and `docs/DECISIONS.md` first, then build.
 - Decide small things yourself and record them in `docs/DECISIONS.md`. Ask the human only when blocked (credentials, legal, product tradeoffs the spec does not cover).
 - When you finish a phase, report: what was built, what was verified (commands run and results), what was skipped and why, and any assumption from the spec that turned out wrong.
 - Keep this file current. If you add a convention or command, update it in the same commit.
