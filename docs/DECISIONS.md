@@ -559,3 +559,16 @@ only", so a later version of the license does not apply by itself. The name, log
 No contributor agreement for now (the human's choice): contributions come in under the same license, so changing
 the license later would need each contributor's permission. Look at this again before merging the first
 outside contribution. The footer links to the source code, added once the repository was public.
+
+## D-079 Security page, and two promises made true (2026-12-30, asked for by the human)
+
+`/security` says in plain words what the `gist` permission allows, where the token goes and how to remove
+access, and `/.well-known/security.txt` says where to report a problem. Its `Expires` date is 2027-12-01: renew
+it before then (RFC 9116). No test checks the date, so an old date cannot block a deploy.
+
+- **Revoke wording.** "Sign Out and Revoke Access" cancels only this browser's token (D-023). The Privacy page
+  and the signed-out notice no longer say the permission is withdrawn. The button keeps its name.
+- **Raw files are `no-store`** (replaces the caching part of D-019). The browser's HTTP cache kept gist files,
+  secret ones too, for a year, and Sign Out cannot clear it, while the Privacy page says Sign Out removes the
+  cached copy. The app already keeps each file in IndexedDB, and raw requests cost no API quota. Files cached
+  before this change stay until the browser drops them.

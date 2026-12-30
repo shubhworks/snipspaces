@@ -92,7 +92,7 @@ test('sign out and revoke access revokes the token', async ({ page, cspViolation
   await signIn(page);
   await page.getByRole('button', { name: 'Account: mock-user' }).click();
   await page.getByRole('menuitem', { name: 'Sign Out and Revoke Access' }).click();
-  await expect(page.getByRole('status')).toContainText('access to your gists was revoked');
+  await expect(page.getByRole('status')).toContainText('sign-in token was cancelled');
   expect(cspViolations).toEqual([]);
 });
 

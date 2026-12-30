@@ -3,6 +3,11 @@ import { describe, expect, it } from 'vitest';
 import { Footer } from './Footer';
 
 describe('Footer', () => {
+  it('links to the Security page', () => {
+    render(<Footer />);
+    expect(screen.getByRole('link', { name: 'Security' }).getAttribute('href')).toBe('/security');
+  });
+
   it('links to the public source code in a new tab', () => {
     render(<Footer />);
     const link = screen.getByRole('link', { name: 'Source code' });

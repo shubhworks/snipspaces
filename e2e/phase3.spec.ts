@@ -79,6 +79,7 @@ test('signing out in one tab signs the other tabs out, without a leftover copy',
 });
 
 for (const [path, title] of [
+  ['/security', 'Security'],
   ['/privacy', 'Privacy Policy'],
   ['/terms', 'Terms of Service'],
   ['/cookies', 'Cookies'],
@@ -104,6 +105,15 @@ for (const [path, title] of [
     expect(cspViolations).toEqual([]);
   });
 }
+
+test('security.txt says where to report a problem', async ({ request }) => {
+  const response = await request.get('/.well-known/security.txt');
+  expect(response.status()).toBe(200);
+  expect(response.headers()['content-type']).toContain('text/plain');
+  const body = await response.text();
+  expect(body).toMatch(/^Contact: /m);
+  expect(body).toMatch(/^Expires: \d{4}-\d{2}-\d{2}T/m);
+});
 
 test('the footer leads to the contact page, which passes axe in both themes', async ({
   page,

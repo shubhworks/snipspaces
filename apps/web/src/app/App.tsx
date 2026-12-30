@@ -4,6 +4,7 @@ import { ContactPage } from '@/components/contact/ContactPage';
 import { CookiesPage } from '@/components/legal/CookiesPage';
 import { LicensesPage } from '@/components/legal/LicensesPage';
 import { PrivacyPage } from '@/components/legal/PrivacyPage';
+import { SecurityPage } from '@/components/legal/SecurityPage';
 import { TermsPage } from '@/components/legal/TermsPage';
 import { LoginScreen } from '@/components/login/LoginScreen';
 import { Workbench } from '@/components/workbench/Workbench';
@@ -62,6 +63,7 @@ function Shell() {
 
 /** Pages anyone can read, signed in or not, at any window width. */
 const PAGES: Record<string, () => ReactNode> = {
+  '/security': () => <SecurityPage />,
   '/privacy': () => <PrivacyPage />,
   '/terms': () => <TermsPage />,
   '/cookies': () => <CookiesPage />,

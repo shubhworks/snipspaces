@@ -40,7 +40,7 @@ export const useSessionStore = create<SessionStore>()((set) => ({
           state: {
             status: 'anonymous',
             notice: revoked
-              ? 'Signed out. SnipSpaces’ access to your gists was revoked on GitHub.'
+              ? 'Signed out. This browser’s sign-in token was cancelled on GitHub. To remove SnipSpaces completely, open GitHub Settings → Applications.'
               : 'Signed out, but GitHub did not confirm the revocation. You can revoke access in GitHub Settings → Applications.',
           },
         });

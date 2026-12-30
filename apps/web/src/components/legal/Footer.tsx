@@ -6,6 +6,7 @@ export function Footer() {
   return (
     <footer className="text-xs text-muted">
       <nav aria-label="Legal" className="mb-1 flex flex-wrap justify-center gap-4">
+        <a href="/security">Security</a>
         <a href="/privacy">Privacy</a>
         <a href="/terms">Terms</a>
         <a href="/cookies">Cookies</a>

@@ -141,8 +141,9 @@ export function PrivacyPage() {
             from this browser.
           </li>
           <li>
-            <strong>Sign Out and Revoke Access</strong> also withdraws SnipSpaces’ permission at
-            GitHub. You can do that any time in GitHub under Settings → Applications.
+            <strong>Sign Out and Revoke Access</strong> also cancels this browser’s sign-in token at
+            GitHub. SnipSpaces can stay in your list of authorized apps: to remove it completely,
+            revoke it in GitHub under Settings → Applications.
           </li>
           <li>Clearing this site’s data in your browser removes everything kept there.</li>
           <li>
@@ -171,7 +172,8 @@ export function PrivacyPage() {
         <p>
           The site uses HTTPS, keeps the token where page scripts cannot read it, and blocks
           third-party scripts. No system is perfectly secure. Remember that GitHub’s “secret” gists
-          are not private: anyone with the link can read them.
+          are not private: anyone with the link can read them. The{' '}
+          <a href="/security">Security page</a> explains more.
         </p>
       </Section>
 

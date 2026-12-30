@@ -110,6 +110,7 @@ describe('App', () => {
   });
 
   it.each([
+    ['/security', 'Security'],
     ['/privacy', 'Privacy Policy'],
     ['/terms', 'Terms of Service'],
     ['/cookies', 'Cookies'],

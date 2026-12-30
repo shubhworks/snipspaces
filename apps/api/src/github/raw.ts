@@ -84,9 +84,9 @@ export function createRawRoute(services: Services): Hono<AppEnv> {
       'Content-Type': 'text/plain; charset=utf-8',
       'Content-Security-Policy': "default-src 'none'; sandbox",
       'Content-Disposition': 'attachment',
-      // Content-addressed (blob sha) URLs never change. `private`, not `public`: the content can
-      // come from a secret gist and this route requires a session (DECISIONS.md D-019).
-      'Cache-Control': parsed.sha ? 'private, max-age=31536000, immutable' : 'no-store',
+      // The content can come from a secret gist. The app keeps its own copy, which Sign Out
+      // deletes; a copy in the browser's HTTP cache would outlive that (D-079).
+      'Cache-Control': 'no-store',
     });
     if (length > 0) headers.set('Content-Length', String(length));
     return new Response(limitStream(response.body, config.maxBodyBytes), { status: 200, headers });

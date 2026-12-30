@@ -474,7 +474,7 @@ describe('write bodies', () => {
 });
 
 describe('raw endpoint', () => {
-  it('serves raw content by blob-sha URL with immutable caching and a sandboxed content type', async () => {
+  it('serves raw content uncached (Sign Out cannot clear a browser cache) and sandboxed', async () => {
     const { client } = await createHarness();
     await client.login();
     const list = gistListSchema.parse(
@@ -484,7 +484,7 @@ describe('raw endpoint', () => {
     const res = await client.request(`/api/raw?url=${encodeURIComponent(file?.raw_url ?? '')}`);
     expect(res.status).toBe(200);
     expect(res.headers.get('Content-Type')).toBe('text/plain; charset=utf-8');
-    expect(res.headers.get('Cache-Control')).toBe('private, max-age=31536000, immutable');
+    expect(res.headers.get('Cache-Control')).toBe('no-store');
     expect(res.headers.get('Content-Security-Policy')).toBe("default-src 'none'; sandbox");
     expect((await res.text()).length).toBe(file?.size);
   });

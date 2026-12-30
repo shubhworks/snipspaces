@@ -1,0 +1,7 @@
+# How to report a security problem in SnipSpaces. Renew before the Expires date.
+Contact: https://github.com/shubhworks/snipspaces/security/advisories/new
+Contact: mailto:business.imshubh@gmail.com
+Expires: 2027-12-01T00:00:00Z
+Preferred-Languages: en
+Canonical: https://snipspaces.dev/.well-known/security.txt
+Policy: https://snipspaces.dev/security
