@@ -35,6 +35,17 @@ docs/             ARCHITECTURE.md, API_NOTES.md, SETUP.md, DEPLOY.md, KEYBINDING
 wrangler.jsonc    the live site (Cloudflare Workers); Dockerfile + docker-compose.yml for your own server
 ```
 
+## Notes from past sessions
+
+These are in the parent folder, next to this repo, and are not git-tracked. Do not copy them into the repo.
+
+- `../claude-stuff/`: Claude's working notes, kept across sessions.
+- `../claude-stuff/notes/`: per-topic summaries of past work (modules, features, bugs, research), one file per
+  topic. Each covers what was done, key files, decisions and why, gotchas, unfinished work and references.
+- Before starting work on a module or topic, check this folder for a relevant note and read it.
+- Only write or update notes when the human asks. If a note for the topic already exists, update it instead of
+  creating a duplicate.
+
 ## Non-negotiable rules
 
 ### Security
