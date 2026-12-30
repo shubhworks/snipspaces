@@ -1,3 +1,5 @@
+import { SOURCE_URL } from './owner';
+
 export const NOT_AFFILIATED = 'SnipSpaces is not affiliated with GitHub or Microsoft.';
 
 export function Footer() {
@@ -9,6 +11,9 @@ export function Footer() {
         <a href="/cookies">Cookies</a>
         <a href="/licenses">Licenses</a>
         <a href="/contact">Contact</a>
+        <a href={SOURCE_URL} target="_blank" rel="noopener noreferrer">
+          Source code
+        </a>
       </nav>
       <p>{NOT_AFFILIATED}</p>
     </footer>

@@ -558,4 +558,4 @@ only", so a later version of the license does not apply by itself. The name, log
 
 No contributor agreement for now (the human's choice): contributions come in under the same license, so changing
 the license later would need each contributor's permission. Look at this again before merging the first
-outside contribution. A "Source code" link in the app waits until the repository is public.
+outside contribution. The footer links to the source code, added once the repository was public.
