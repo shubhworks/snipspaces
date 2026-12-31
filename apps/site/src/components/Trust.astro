@@ -1,0 +1,77 @@
+---
+/** Every statement here describes the code, like the Security page: change them together. */
+import { PAGES_URL, SOURCE_URL } from '../config';
+
+const nodes = [
+  {
+    name: 'Your browser',
+    text: 'Keeps a copy of your gists so the app is fast. Signing out deletes it.',
+  },
+  {
+    name: 'SnipSpaces server',
+    text: 'Passes your requests through. It does not store or log your token or your gists.',
+  },
+  {
+    name: 'GitHub',
+    text: 'Your gists stay here, as ordinary gists. Stop using SnipSpaces any time.',
+  },
+];
+
+const facts = [
+  {
+    title: 'One permission',
+    text: 'Only gist. It includes secret ones. No repositories, no password.',
+  },
+  {
+    title: 'Locked-away token',
+    text: 'Kept in an encrypted cookie that page scripts cannot read.',
+  },
+  { title: 'Nothing extra', text: 'No database, no adverts, no third-party trackers or scripts.' },
+  { title: 'Open source', text: 'AGPL-3.0. Read exactly how it works.' },
+];
+---
+
+<section id="security" class="border-line border-b py-24 sm:py-32" data-section="Security">
+  <div class="frame">
+    <div class="text-center" data-reveal>
+      <p class="kicker">// security</p>
+      <h2 class="display mx-auto mt-3 max-w-2xl text-4xl sm:text-5xl">
+        What signing in <span class="serif">actually does</span>
+      </h2>
+    </div>
+
+    <div class="mt-14 grid items-stretch lg:grid-cols-[1fr_6rem_1fr_6rem_1fr]">
+      {nodes.map((node, i) => (
+        <>
+          {i > 0 && <div class="wire" aria-hidden="true" />}
+          <div
+            class="border-line bg-panel rounded-2xl border p-6 text-center"
+            data-reveal
+            style={`--delay:${i * 120}ms`}
+          >
+            <h3 class="font-mono text-sm font-semibold">{node.name}</h3>
+            <p class="text-muted mt-3 text-sm leading-relaxed">{node.text}</p>
+          </div>
+        </>
+      ))}
+    </div>
+
+    <ul class="border-line bg-line mt-10 grid gap-px overflow-hidden rounded-2xl border sm:grid-cols-2 lg:grid-cols-4">
+      {facts.map((fact, i) => (
+        <li class="bg-ink p-6" data-reveal style={`--delay:${i * 80}ms`}>
+          <h3 class="font-semibold">{fact.title}</h3>
+          <p class="text-muted mt-2 text-sm leading-relaxed">{fact.text}</p>
+        </li>
+      ))}
+    </ul>
+
+    <div class="mt-10 flex flex-wrap justify-center gap-3" data-reveal>
+      <a class="button button-ghost" href={`${PAGES_URL}/security`}>
+        Read the Security page
+      </a>
+      <a class="button button-ghost" href={SOURCE_URL} target="_blank" rel="noopener noreferrer">
+        Read the code
+      </a>
+    </div>
+  </div>
+</section>

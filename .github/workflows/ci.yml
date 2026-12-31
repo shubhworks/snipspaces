@@ -41,6 +41,8 @@ jobs:
       - run: pnpm e2e
       # The same tests on the runtime the live site uses (Cloudflare Workers, run locally).
       - run: pnpm exec playwright test -c playwright.cloudflare.config.ts
+      # The home site (pnpm e2e built it).
+      - run: pnpm exec playwright test -c playwright.site.config.ts
       - uses: actions/upload-artifact@v7
         if: failure()
         with:

@@ -27,6 +27,8 @@ Real GitHub sign-in and all other setup steps: [docs/SETUP.md](docs/SETUP.md).
 | --------------------- | --------------------------------------------------------------------------- |
 | `pnpm dev`            | Web (Vite, :5173) and API (Hono, :8787); the web dev server proxies `/api`. |
 | `pnpm dev:mock`       | Same, with the in-process mock GitHub.                                      |
+| `pnpm site`           | The home site (`apps/site`, Astro) on :4321.                                |
+| `pnpm e2e:site`       | Browser tests for the built home site.                                      |
 | `pnpm check`          | Typecheck, lint, unit tests, build, Cloudflare bundle check.                |
 | `pnpm e2e`            | Build, then Playwright against the production build and the mock.           |
 | `pnpm e2e:cloudflare` | The same browser tests on the Cloudflare Workers runtime.                   |

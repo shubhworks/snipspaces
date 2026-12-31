@@ -1,0 +1,103 @@
+---
+import Faq from '../components/Faq.astro';
+import Features from '../components/Features.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Marquee from '../components/Marquee.astro';
+import Showcase from '../components/Showcase.astro';
+import Steps from '../components/Steps.astro';
+import Story from '../components/Story.astro';
+import Trust from '../components/Trust.astro';
+import { APP_URL, DESCRIPTION, OWNER, SOURCE_URL } from '../config';
+import { FAQ } from '../data/faq';
+import Base from '../layouts/Base.astro';
+
+const home = new URL('/', Astro.site).href;
+
+// What search engines read about the product. Only claims the page itself makes.
+const structured = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'SoftwareApplication',
+      name: 'SnipSpaces',
+      description: DESCRIPTION,
+      url: home,
+      applicationCategory: 'DeveloperApplication',
+      operatingSystem: 'Web browser',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      license: 'https://www.gnu.org/licenses/agpl-3.0.html',
+      author: { '@type': 'Person', name: OWNER },
+      sameAs: [SOURCE_URL],
+      screenshot: new URL('/shots/workspace.jpg', Astro.site).href,
+    },
+    { '@type': 'WebSite', name: 'SnipSpaces', url: home },
+    {
+      '@type': 'FAQPage',
+      mainEntity: FAQ.map((entry) => ({
+        '@type': 'Question',
+        name: entry.question,
+        acceptedAnswer: { '@type': 'Answer', text: entry.answer },
+      })),
+    },
+  ],
+};
+---
+
+<Base>
+  <script slot="head" type="application/ld+json" is:inline set:html={JSON.stringify(structured)} />
+  <Header />
+  <main id="main">
+    <Hero />
+    <Marquee />
+    <Story />
+    <Features />
+    <Showcase />
+    <Trust />
+    <Steps />
+    <Faq />
+
+    <section class="relative overflow-hidden py-28 text-center sm:py-40" data-section="Open">
+      <div class="hero-light" aria-hidden="true"></div>
+      <div class="frame relative" data-reveal>
+        <div class="stack mb-16" aria-hidden="true">
+          <div style="--z:0px"></div>
+          <div style="--z:34px;--delay:0.4s"></div>
+          <div style="--z:68px;--delay:0.8s">
+            <i></i>
+            <i></i>
+            <i></i>
+          </div>
+        </div>
+        <h2 class="display mx-auto max-w-3xl text-[clamp(2.4rem,7vw,4.5rem)]">
+          Give your gists <span class="serif">a home.</span>
+        </h2>
+        <p class="text-muted mt-5 text-lg">Free, open source, and nothing to install.</p>
+        <div class="mt-9 flex flex-wrap justify-center gap-3">
+          <a class="button button-primary" href={APP_URL}>
+            Open SnipSpaces <span aria-hidden="true">→</span>
+          </a>
+          <a
+            class="button button-ghost"
+            href={SOURCE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            View on GitHub
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+
+  <div class="status-bar" aria-hidden="true">
+    <span>
+      ✓ SnipSpaces · <span data-status-section>Home</span>
+    </span>
+    <span>
+      Open source · <span data-status-percent>0%</span>
+    </span>
+  </div>
+</Base>

@@ -84,6 +84,24 @@
       "scope": "dev",
       "reason": "Public-domain helper used by wrangler's error pages (miniflare > youch).",
       "approved": "pending"
+    },
+    "common-ancestor-path": {
+      "license": "BlueOak-1.0.0",
+      "scope": "dev",
+      "reason": "Transitive dependency of Astro, which builds the home site; build-time only (permissive).",
+      "approved": "pending"
+    },
+    "sax": {
+      "license": "BlueOak-1.0.0",
+      "scope": "dev",
+      "reason": "XML reader used by Astro's build tooling; build-time only (permissive).",
+      "approved": "pending"
+    },
+    "mdn-data": {
+      "license": "CC0-1.0",
+      "scope": "dev",
+      "reason": "Public-domain CSS data used by Astro's build tooling; build-time only.",
+      "approved": "pending"
     }
   }
 }

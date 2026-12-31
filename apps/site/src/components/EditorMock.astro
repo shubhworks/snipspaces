@@ -1,0 +1,120 @@
+---
+/** A working picture of the workspace: choose a file and its code appears. */
+import { FOLDERS, GISTS } from '../data/gists';
+import { highlight } from '../data/highlight';
+
+const first = 'useDebounce.ts';
+const icons = [
+  'M4 4h7l2 2h7v14H4z',
+  'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14m5 12 5 5',
+  'm12 3 2.8 5.8 6.2.8-4.5 4.4 1.1 6.3-5.6-3-5.6 3 1.1-6.3L3 9.600l6.2-.8z',
+];
+---
+
+<div class="editor" data-editor role="group" aria-label="A preview of SnipSpaces with sample gists">
+  <div class="flex items-center gap-3 border-b border-black/40 bg-[#2b2b2b] px-3 py-2">
+    <span class="flex gap-1.5" aria-hidden="true">
+      <span class="size-2.5 rounded-full bg-[#ff5f57]"></span>
+      <span class="size-2.5 rounded-full bg-[#febc2e]"></span>
+      <span class="size-2.5 rounded-full bg-[#28c840]"></span>
+    </span>
+    <span class="mx-auto rounded-md bg-black/30 px-8 py-0.5 font-mono text-[0.7rem] text-[#b4b4b4]">
+      app.snipspaces.dev
+    </span>
+    <span class="w-10" aria-hidden="true"></span>
+  </div>
+
+  <div class="flex h-[19rem] sm:h-[24rem] lg:h-[27rem]">
+    <div
+      class="hidden w-12 flex-col items-center gap-5 bg-[#333333] py-4 md:flex"
+      aria-hidden="true"
+    >
+      {icons.map((path, i) => (
+        <svg
+          viewBox="0 0 24 24"
+          class:list={[
+            'size-6 fill-none stroke-[1.4]',
+            i === 0 ? 'stroke-white' : 'stroke-[#8b8b8b]',
+          ]}
+        >
+          <path d={path} />
+        </svg>
+      ))}
+    </div>
+
+    <div class="hidden w-56 shrink-0 bg-[#252526] py-2 text-[0.8125rem] text-[#cccccc] sm:block">
+      <p class="px-4 pb-2 text-[0.6875rem] tracking-wider text-[#bbbbbb]">EXPLORER</p>
+      {FOLDERS.map((folder) => (
+        <div>
+          <p class="px-3 py-0.5 font-semibold">⌄ {folder}</p>
+          {GISTS.filter((gist) => gist.folder === folder).map((gist) => (
+            <button
+              type="button"
+              class="flex w-full cursor-pointer items-center gap-2 py-1 pr-2 pl-7 text-left hover:bg-[#2a2d2e] aria-pressed:bg-[#37373d]"
+              data-file={gist.file}
+              aria-pressed={gist.file === first ? 'true' : 'false'}
+            >
+              <span
+                aria-hidden="true"
+                class="size-2 rounded-sm"
+                style={`background:${gist.color}`}
+              />
+              {gist.file}
+            </button>
+          ))}
+        </div>
+      ))}
+    </div>
+
+    <div class="flex min-w-0 flex-1 flex-col">
+      <div class="flex overflow-x-auto bg-[#252526] text-[0.75rem] sm:text-[0.8125rem]">
+        {GISTS.map((gist) => (
+          <button
+            type="button"
+            class="shrink-0 cursor-pointer border-r border-black/30 bg-[#2d2d2d] px-3.5 py-2 text-[#b0b0b0] aria-pressed:bg-[#1e1e1e] aria-pressed:text-white"
+            data-file={gist.file}
+            aria-pressed={gist.file === first ? 'true' : 'false'}
+          >
+            {gist.file}
+          </button>
+        ))}
+      </div>
+
+      {GISTS.map((gist) => (
+        <div
+          class="flex min-h-0 flex-1 flex-col"
+          data-panel={gist.file}
+          data-language={gist.language}
+          hidden={gist.file !== first}
+        >
+          <div class="truncate px-4 py-1 text-[0.75rem] text-[#a0a0a0]">
+            {gist.folder} › {gist.title} › {gist.file}
+          </div>
+          <div class="editor-code min-h-0 flex-1 py-1">
+            {gist.code.map((line, i) => (
+              <div class="flex" style={`--i:${i}`}>
+                <span class="w-10 shrink-0 pr-4 text-right text-[#8b8b8b] select-none">
+                  {i + 1}
+                </span>
+                <span>
+                  {highlight(line).map((token) => (
+                    <span class={`tok-${token.kind}`}>{token.text}</span>
+                  ))}
+                  {i === gist.code.length - 1 && <span class="caret" aria-hidden="true" />}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <div class="flex justify-between gap-3 bg-[#0069b3] px-3 py-1 text-[0.6875rem] text-white sm:text-xs">
+    <span>✓ Synced · Public</span>
+    <span class="flex gap-4">
+      <span data-language-label>TypeScript</span>
+      <span class="hidden sm:inline">API 4,986/5,000</span>
+    </span>
+  </div>
+</div>

@@ -1,0 +1,22 @@
+---
+const names = [
+  'git-cheatsheet.sh',
+  'useDebounce.ts',
+  'nginx.conf',
+  'compose.yaml',
+  'query.sql',
+  'notes.md',
+  'Dockerfile',
+  'retry.py',
+  '.zshrc',
+  'deploy.yml',
+];
+---
+
+<div class="marquee border-line border-y py-5" aria-hidden="true">
+  <ul>
+    {[...names, ...names].map((name) => (
+      <li class="shrink-0">{name}</li>
+    ))}
+  </ul>
+</div>

@@ -572,3 +572,20 @@ it before then (RFC 9116). No test checks the date, so an old date cannot block 
   secret ones too, for a year, and Sign Out cannot clear it, while the Privacy page says Sign Out removes the
   cached copy. The app already keeps each file in IndexedDB, and raw requests cost no API quota. Files cached
   before this change stay until the browser drops them.
+
+## D-080 A home site in `apps/site`, built but not deployed yet (2026-12-31, asked for by the human)
+
+`snipspaces.dev` will be a home site and the workspace will move to `app.snipspaces.dev`, both in one step. Until
+then `apps/site` is only built and tested: `wrangler.jsonc` still serves `apps/web`, so nothing live changes.
+
+- **Astro + Tailwind**, static, all dev dependencies. `prettier-plugin-astro` and `@astrojs/check` keep the
+  formatting and type rules on `.astro` files. Three build-time licences await approval
+  (`license-exceptions.json`).
+- **The app's strict CSP:** no inline scripts and nothing from another host, so system fonts only. Movement is
+  CSS driven by a small script; with reduced motion or no script the page is complete and still.
+- **The video** is `public/video/demo.mp4` when that file exists, else a screenshot of the app with made-up gists.
+- **The demo is postponed** (the human's choice): the recording shows the product for now.
+- **Docker** images leave the site out (`.dockerignore`): someone's own server runs the app only.
+
+Before the switch: move the legal and Security pages and `security.txt` to the site, decide how the contact form
+reaches the API, add the new OAuth callback address (D-077), and warn people about drafts.

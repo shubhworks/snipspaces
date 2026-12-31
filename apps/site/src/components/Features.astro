@@ -1,0 +1,186 @@
+---
+import { searchSamples } from '../data/search';
+
+const hits = searchSamples('port');
+---
+
+<section id="features" class="border-line border-b py-24 sm:py-32" data-section="Features">
+  <div class="frame">
+    <div data-reveal>
+      <p class="kicker">// features</p>
+      <h2 class="display mt-3 max-w-2xl text-4xl sm:text-5xl">
+        A gist manager that <span class="serif">behaves like an editor</span>
+      </h2>
+      <p class="text-muted mt-4 max-w-xl text-lg">
+        Everything you expect when you open a project, for the snippets you keep on GitHub.
+      </p>
+    </div>
+
+    <ul class="mt-14 grid gap-4 md:grid-cols-6 [&>li]:min-w-0">
+      <li class="md:col-span-4" data-reveal>
+        <article class="card" data-card>
+          <h3 class="text-xl font-semibold">Search inside every file</h3>
+          <p class="text-muted mt-2 max-w-lg">
+            Not just names. Your gists are kept in your browser, so results appear as you type. Try
+            it on these samples:
+          </p>
+          <div class="mini">
+            <label class="flex items-center gap-2">
+              <span class="text-muted">Search</span>
+              <input
+                type="text"
+                value="port"
+                class="border-line min-w-0 flex-1 rounded border bg-[#3c3c3c] px-2 py-1 text-white"
+                autocomplete="off"
+                spellcheck="false"
+                data-search
+              />
+            </label>
+            <ul class="mt-2 min-h-[7.2rem]" data-results aria-live="polite">
+              {hits.map((hit) => (
+                <li class="truncate">
+                  <span class="text-muted">
+                    {hit.file}:{hit.line}
+                  </span>{' '}
+                  {hit.before}
+                  <mark class="rounded-sm bg-[#623315] text-white">{hit.match}</mark>
+                  {hit.after}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </article>
+      </li>
+
+      <li class="md:col-span-2" data-reveal style="--delay:100ms">
+        <article class="card" data-card>
+          <h3 class="text-xl font-semibold">Keyboard first</h3>
+          <p class="text-muted mt-2">Jump to any file or command without the mouse.</p>
+          <dl class="mt-5 space-y-3 text-sm">
+            <div class="flex justify-between gap-3">
+              <dt>Go to file</dt>
+              <dd>
+                <kbd>Ctrl</kbd> <kbd>P</kbd>
+              </dd>
+            </div>
+            <div class="flex justify-between gap-3">
+              <dt>Commands</dt>
+              <dd>
+                <kbd>F1</kbd>
+              </dd>
+            </div>
+            <div class="flex justify-between gap-3">
+              <dt>Save to GitHub</dt>
+              <dd>
+                <kbd>Ctrl</kbd> <kbd>S</kbd>
+              </dd>
+            </div>
+            <div class="flex justify-between gap-3">
+              <dt>New gist</dt>
+              <dd>
+                <kbd>Alt</kbd> <kbd>N</kbd>
+              </dd>
+            </div>
+          </dl>
+          <p class="text-muted mt-4 font-mono text-xs">On a Mac: ⌘ and ⌥</p>
+        </article>
+      </li>
+
+      <li class="md:col-span-2" data-reveal>
+        <article class="card" data-card>
+          <h3 class="text-xl font-semibold">History as diffs</h3>
+          <p class="text-muted mt-2">Every save is a revision. See what changed, line by line.</p>
+          <div class="mini" aria-hidden="true">
+            <div class="bg-[#f4877126]">- timeout: 3000</div>
+            <div class="bg-[#3fb95026]">+ timeout: 5000</div>
+            <div class="bg-[#3fb95026]">+ retries: 3</div>
+            <div class="text-muted">&nbsp; name: api-client</div>
+          </div>
+        </article>
+      </li>
+
+      <li class="md:col-span-2" data-reveal style="--delay:100ms">
+        <article class="card" data-card>
+          <h3 class="text-xl font-semibold">A warning before secrets</h3>
+          <p class="text-muted mt-2">
+            Text that looks like a password or key is flagged before it is saved.
+          </p>
+          <div class="mini" aria-hidden="true">
+            <div>
+              <span class="text-[#f5c451]">⚠</span> This looks like an API key
+            </div>
+            <div class="text-muted truncate">API_KEY=sk_live_••••••••</div>
+            <div class="mt-2 flex gap-2">
+              <span class="rounded bg-[#0e639c] px-2 text-white">Go back</span>
+              <span class="border-line rounded border px-2">Save anyway</span>
+            </div>
+          </div>
+        </article>
+      </li>
+
+      <li class="md:col-span-2" data-reveal style="--delay:200ms">
+        <article class="card" data-card>
+          <h3 class="text-xl font-semibold">No silent overwrites</h3>
+          <p class="text-muted mt-2">
+            If a gist changed on GitHub since you opened it, you see both versions first.
+          </p>
+          <div class="mini grid grid-cols-2 gap-2" aria-hidden="true">
+            <div class="border-line rounded border p-2">
+              <div class="text-muted">Yours</div>
+              <div>port: 8080</div>
+            </div>
+            <div class="border-line rounded border p-2">
+              <div class="text-muted">On GitHub</div>
+              <div>port: 3000</div>
+            </div>
+          </div>
+        </article>
+      </li>
+
+      <li class="md:col-span-3" data-reveal>
+        <article class="card" data-card>
+          <h3 class="text-xl font-semibold">Markdown preview</h3>
+          <p class="text-muted mt-2">Write notes and READMEs and see them as they will read.</p>
+          <div class="mini grid grid-cols-2 gap-3" aria-hidden="true">
+            <div>
+              <div class="tok-keyword"># Deploy notes</div>
+              <div>- run **tests**</div>
+              <div>- tag the release</div>
+            </div>
+            <div class="border-line border-l pl-3 font-sans">
+              <div class="text-base font-bold">Deploy notes</div>
+              <div>
+                • run <strong>tests</strong>
+              </div>
+              <div>• tag the release</div>
+            </div>
+          </div>
+        </article>
+      </li>
+
+      <li class="md:col-span-3" data-reveal style="--delay:100ms">
+        <article class="card" data-card>
+          <h3 class="text-xl font-semibold">Gentle on GitHub’s limit</h3>
+          <p class="text-muted mt-2">
+            Gists are cached in your browser and checked politely, so you barely touch your API
+            quota.
+          </p>
+          <div class="mini" aria-hidden="true">
+            <div class="flex justify-between">
+              <span>API requests left</span>
+              <span>4,986 / 5,000</span>
+            </div>
+            <div class="mt-2 h-2 overflow-hidden rounded-full bg-white/10">
+              <div class="h-full w-[99%] rounded-full bg-[#3fb950]"></div>
+            </div>
+            <div class="text-muted mt-2">From the sample workspace</div>
+          </div>
+        </article>
+      </li>
+    </ul>
+
+    <p class="text-muted mt-8 text-center text-sm" data-reveal>
+      Also: tabs, tags, starred gists, moving and duplicating, and dark and light themes.
+    </p>
+  </div>
+</section>

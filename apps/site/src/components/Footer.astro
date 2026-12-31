@@ -1,0 +1,38 @@
+---
+import { OWNER, PAGES_URL, SOURCE_URL } from '../config';
+
+const links = [
+  { href: `${PAGES_URL}/security`, label: 'Security' },
+  { href: `${PAGES_URL}/privacy`, label: 'Privacy' },
+  { href: `${PAGES_URL}/terms`, label: 'Terms' },
+  { href: `${PAGES_URL}/cookies`, label: 'Cookies' },
+  { href: `${PAGES_URL}/licenses`, label: 'Licenses' },
+  { href: `${PAGES_URL}/contact`, label: 'Contact' },
+];
+---
+
+<footer class="py-14">
+  <div class="frame flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
+    <div class="max-w-sm">
+      <p class="flex items-center gap-2.5 font-semibold">
+        <img src="/brand/tile-32.png" alt="" width="28" height="28" class="rounded-md" />
+        SnipSpaces
+      </p>
+      <p class="text-muted mt-3 text-sm">A code-editor like workspace for your GitHub Gists.</p>
+      <p class="text-muted mt-3 text-xs">
+        SnipSpaces is not affiliated with GitHub or Microsoft.
+        <br />© 2026 {OWNER}
+      </p>
+    </div>
+    <nav aria-label="Legal" class="text-muted flex flex-wrap gap-x-6 gap-y-3 text-sm">
+      {links.map((link) => (
+        <a class="hover:text-paper" href={link.href}>
+          {link.label}
+        </a>
+      ))}
+      <a class="hover:text-paper" href={SOURCE_URL} target="_blank" rel="noopener noreferrer">
+        Source code
+      </a>
+    </nav>
+  </div>
+</footer>

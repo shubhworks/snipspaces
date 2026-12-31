@@ -1,0 +1,24 @@
+---
+import { FAQ } from '../data/faq';
+---
+
+<section id="faq" class="border-line border-b py-24 sm:py-32" data-section="FAQ">
+  <div class="frame grid gap-12 lg:grid-cols-[1fr_1.6fr]">
+    <div data-reveal>
+      <p class="kicker">// faq</p>
+      <h2 class="display mt-3 text-4xl sm:text-5xl">
+        Questions about <span class="serif">GitHub Gists</span>
+      </h2>
+    </div>
+    <div class="faq divide-line border-line divide-y border-y" data-reveal>
+      {FAQ.map((entry, i) => (
+        <details open={i === 0}>
+          <summary>
+            <h3 class="text-lg font-medium">{entry.question}</h3>
+          </summary>
+          <p class="text-muted pb-5 leading-relaxed">{entry.answer}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

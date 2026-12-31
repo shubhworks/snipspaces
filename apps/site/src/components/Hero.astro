@@ -1,0 +1,79 @@
+---
+import { APP_URL } from '../config';
+import EditorMock from './EditorMock.astro';
+
+const ghosts = [
+  { name: 'deploy.yml', style: 'left:3%;top:9rem;--depth:34;--turn:-8deg;--speed:11s' },
+  { name: 'regex.md', style: 'left:11%;top:26rem;--depth:18;--turn:6deg;--speed:9s' },
+  { name: 'query.sql', style: 'right:4%;top:8rem;--depth:-30;--turn:7deg;--speed:10s' },
+  { name: 'Dockerfile', style: 'right:10%;top:25rem;--depth:-16;--turn:-5deg;--speed:12s' },
+];
+---
+
+<section class="relative overflow-hidden pt-32 sm:pt-40" data-hero data-section="Home">
+  <div class="hero-light" aria-hidden="true"></div>
+  <div class="hidden xl:block" aria-hidden="true">
+    {ghosts.map((ghost) => (
+      <div class="ghost" data-name={ghost.name} style={ghost.style}>
+        <i />
+        <i />
+        <i />
+        <i />
+      </div>
+    ))}
+  </div>
+
+  <div class="frame relative text-center">
+    <p class="enter border-line text-muted mx-auto inline-flex items-center gap-2 rounded-full border bg-white/5 px-4 py-1.5 font-mono text-xs">
+      <span class="size-1.5 rounded-full bg-[#3fb950]" aria-hidden="true"></span>
+      Free · Open source<span class="hidden sm:inline">· Your gists stay on GitHub</span>
+    </p>
+
+    <h1
+      class="display enter mx-auto mt-7 max-w-4xl text-[clamp(2.6rem,8.5vw,5.75rem)]"
+      style="--delay:80ms"
+    >
+      Your GitHub Gists,
+      <span class="serif block">finally organized.</span>
+    </h1>
+
+    <p
+      class="enter text-muted mx-auto mt-6 max-w-2xl text-lg leading-relaxed"
+      style="--delay:160ms"
+    >
+      A code-editor like workspace for your GitHub Gists: folders, tabs, search inside every file
+      and history as diffs, right in your browser.
+    </p>
+
+    <div class="enter mt-9 flex flex-wrap items-center justify-center gap-3" style="--delay:240ms">
+      <a class="button button-primary" href={APP_URL}>
+        Open SnipSpaces <span aria-hidden="true">→</span>
+      </a>
+      <a class="button button-ghost" href="#watch">
+        See it in action
+      </a>
+    </div>
+    <p class="enter text-muted mt-4 font-mono text-xs" style="--delay:300ms">
+      Sign in with GitHub · The workspace needs a computer screen
+    </p>
+
+    <div class="enter tilt relative mx-auto mt-14 max-w-5xl" style="--delay:360ms">
+      <div class="tilt-inner">
+        <EditorMock />
+      </div>
+
+      <div class="hidden xl:block" aria-hidden="true">
+        <div class="chip -left-20 bottom-28" style="--depth:26;--speed:8s">
+          <kbd>Ctrl</kbd>
+          <kbd>P</kbd> Go to any file
+        </div>
+        <div class="chip -right-12 top-28" style="--depth:-28;--speed:10s">
+          <span class="text-[#3fb950]">✓</span> Saved to GitHub
+        </div>
+        <div class="chip -right-10 bottom-16" style="--depth:-18;--speed:11s">
+          <span class="text-[#f5c451]">⚠</span> This looks like an API key
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

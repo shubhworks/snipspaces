@@ -12,16 +12,18 @@ The product was renamed from "Gistory" to **SnipSpaces** after the spec was writ
 pnpm install          # install all workspaces
 pnpm dev              # web (Vite, :5173) + api (Hono, :8787) together; web proxies /api to the api
 pnpm dev:mock         # same, with MOCK_GITHUB=true (no GitHub credentials needed)
+pnpm site             # the home site (Astro, :4321)
 pnpm typecheck        # tsc --noEmit across all workspaces (+ root e2e/config files)
 pnpm lint             # eslint (zero warnings) + prettier --check
 pnpm format           # prettier --write
 pnpm test             # vitest (unit + component)
 pnpm e2e              # builds, then playwright against the production build + mock GitHub
                       # (first time: pnpm exec playwright install chromium)
-pnpm build            # production build of web (vite) + api (esbuild bundle) + Cloudflare headers file
+pnpm build            # production build of web (vite) + api (esbuild bundle) + home site + Cloudflare headers file
 pnpm check            # typecheck + lint + test + build + Worker bundle check (before every commit to main;
                       # Cloudflare runs it before deploying)
 pnpm e2e:cloudflare   # the browser tests on the Cloudflare Workers runtime, with the mock GitHub
+pnpm e2e:site         # builds, then playwright against the built home site with the live CSP
 pnpm check:licenses   # dependency license policy (license-exceptions.json); runs in CI
                       # (passes while exceptions are still marked "pending": read its list)
 ```
@@ -31,6 +33,7 @@ pnpm check:licenses   # dependency license policy (license-exceptions.json); run
 ```
 apps/web/         Vite + React + TypeScript SPA (the workspace UI)
 apps/api/         Hono server: OAuth, GitHub proxy, static hosting in production
+apps/site/        Astro + Tailwind home site for snipspaces.dev (not deployed yet, D-080)
 packages/shared/  zod schemas, shared types, description-convention parser, secret-scan rules
 docs/             ARCHITECTURE.md, API_NOTES.md, SETUP.md, DEPLOY.md, KEYBINDINGS.md, DECISIONS.md, QUALITY.md
 wrangler.jsonc    the live site (Cloudflare Workers); Dockerfile + docker-compose.yml for your own server

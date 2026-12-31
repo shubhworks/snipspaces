@@ -1,0 +1,51 @@
+---
+/**
+ * The product in action. Put a screen recording at public/video/demo.mp4 (H.264, under 25 MB) and it
+ * replaces the screenshot at the next build; nothing else needs to change.
+ */
+import { existsSync } from 'node:fs';
+
+const hasVideo = existsSync('public/video/demo.mp4');
+---
+
+<section id="watch" class="border-line border-b py-24 sm:py-32" data-section="Watch">
+  <div class="frame text-center">
+    <div data-reveal>
+      <p class="kicker">// watch</p>
+      <h2 class="display mx-auto mt-3 max-w-2xl text-4xl sm:text-5xl">
+        See it <span class="serif">in action</span>
+      </h2>
+      <p class="text-muted mx-auto mt-4 max-w-xl text-lg">
+        The real workspace, filled with made-up sample gists.
+      </p>
+    </div>
+
+    <figure
+      class="border-line mx-auto mt-12 max-w-5xl overflow-hidden rounded-2xl border bg-white/5 p-2 shadow-[0_40px_120px_-50px_#4aa3ff99]"
+      data-reveal="stand"
+    >
+      {hasVideo ? (
+        <video
+          class="block aspect-video w-full rounded-xl"
+          controls
+          muted
+          playsinline
+          preload="metadata"
+          poster="/shots/workspace.jpg"
+        >
+          <source src="/video/demo.mp4" type="video/mp4" />
+        </video>
+      ) : (
+        <img
+          class="block h-auto w-full rounded-xl"
+          src="/shots/workspace.jpg"
+          alt="The SnipSpaces workspace: gists in folders in a sidebar, open tabs and a shell script in the code editor"
+          width="2240"
+          height="1260"
+          loading="lazy"
+          decoding="async"
+        />
+      )}
+    </figure>
+  </div>
+</section>

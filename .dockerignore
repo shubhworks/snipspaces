@@ -9,3 +9,6 @@
 .dev.vars
 playwright-report
 test-results
+# The home site is only for snipspaces.dev; your own server runs the app.
+apps/site
+e2e-site

@@ -16,6 +16,7 @@ export default defineConfig(
       'playwright-report/**',
       'test-results/**',
       '.wrangler/**',
+      '**/.astro/**',
       '**/node_modules/**',
     ],
   },
@@ -44,13 +45,24 @@ export default defineConfig(
     languageOptions: { globals: globals.node },
   },
   {
-    files: ['apps/api/**/*.ts', 'packages/**/*.ts', 'e2e/**/*.ts', '*.config.ts', 'scripts/**'],
+    files: [
+      'apps/api/**/*.ts',
+      'packages/**/*.ts',
+      'e2e/**/*.ts',
+      'e2e-site/**/*.ts',
+      '*.config.ts',
+      'scripts/**',
+    ],
     languageOptions: { globals: globals.node },
   },
   {
     // CLI scripts report to the terminal.
     files: ['scripts/**'],
     rules: { 'no-console': 'off' },
+  },
+  {
+    files: ['apps/site/src/**/*.ts'],
+    languageOptions: { globals: globals.browser },
   },
   {
     files: ['apps/web/**/*.{ts,tsx}'],
@@ -68,7 +80,7 @@ export default defineConfig(
     },
   },
   {
-    files: ['**/*.test.{ts,tsx}', 'apps/api/src/testing/**', 'e2e/**'],
+    files: ['**/*.test.{ts,tsx}', 'apps/api/src/testing/**', 'e2e/**', 'e2e-site/**'],
     rules: {
       // Tests assert on loosely typed JSON and use non-null assertions on fixtures they just built.
       '@typescript-eslint/no-non-null-assertion': 'off',

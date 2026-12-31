@@ -1,0 +1,108 @@
+---
+/** Scrolling files a loose pile of gists into folders: the one thing SnipSpaces adds. */
+import { FOLDERS, GISTS } from '../data/gists';
+
+// Where each loose card starts, in percent of the stage width, and how far it is turned.
+const scatter = [
+  { x: 2, y: 2, turn: -7 },
+  { x: 50, y: 7, turn: 6 },
+  { x: 20, y: 23, turn: 3 },
+  { x: 53, y: 39, turn: -5 },
+  { x: 1, y: 48, turn: 5 },
+  { x: 33, y: 66, turn: -4 },
+];
+
+// The filed layout: a title row, then each folder followed by its files.
+let row = 11;
+const folders: { name: string; y: number }[] = [];
+const cards = FOLDERS.flatMap((folder) => {
+  folders.push({ name: folder, y: row });
+  row += 9;
+  return GISTS.filter((gist) => gist.folder === folder).map((gist) => {
+    const y = row;
+    row += 9;
+    return { ...gist, ey: y };
+  });
+});
+---
+
+<section
+  id="folders"
+  class="story border-line border-b"
+  data-story
+  data-step="1"
+  data-section="Folders"
+>
+  <div class="story-pin flex items-center">
+    <div class="frame grid w-full content-center items-center gap-8 self-stretch py-20 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
+      <div>
+        <p class="kicker">// folders</p>
+        <h2 class="display mt-3 text-4xl sm:text-5xl">
+          From a flat list to <span class="serif">a workspace</span>
+        </h2>
+        <ol class="story-steps mt-8 space-y-6 lg:space-y-8">
+          <li class="story-step" data-n="1">
+            <h3 class="text-lg font-semibold">Gists are flat</h3>
+            <p class="text-muted mt-1 max-w-md">
+              GitHub lists them one after another. After a few dozen, finding one means scrolling
+              and guessing.
+            </p>
+          </li>
+          <li class="story-step" data-n="2">
+            <h3 class="text-lg font-semibold">Name a folder</h3>
+            <p class="text-muted mt-1 max-w-md">
+              Start a gist’s description with a folder in double brackets, or pick one in
+              SnipSpaces.
+            </p>
+            <code class="mt-3 inline-block rounded-md bg-white/7 px-3 py-1.5 font-mono text-sm">
+              <span class="text-blue">[[Shell]]</span> Nightly database backup
+              <span class="text-[#ce9178]">#ops</span>
+            </code>
+          </li>
+          <li class="story-step" data-n="3">
+            <h3 class="text-lg font-semibold">Work like it is a project</h3>
+            <p class="text-muted mt-1 max-w-md">
+              Folders, tabs and search across everything. On GitHub they stay ordinary gists.
+            </p>
+          </li>
+        </ol>
+      </div>
+
+      <div class="story-stage" aria-hidden="true">
+        <div class="story-panel"></div>
+        <div
+          class="story-panel-title text-[#bbbbbb]"
+          style="opacity:clamp(0, calc((var(--p) - 0.3) * 3), 1); top:1cqw"
+        >
+          EXPLORER
+        </div>
+        {folders.map((folder) => (
+          <div class="story-folder" style={`--ey:${folder.y}; top:0`}>
+            ⌄ {folder.name}
+          </div>
+        ))}
+        {cards.map((card, i) => {
+          const from = scatter[i % scatter.length] ?? { x: 0, y: 0, turn: 0 };
+          return (
+            <div
+              class="story-card"
+              style={`--sx:${from.x}; --sy:${from.y}; --turn:${from.turn}; --ey:${card.ey}; --d:${0.1 + i * 0.05}`}
+            >
+              <div class="flex h-[8cqw] items-center gap-[2cqw] px-[3cqw]">
+                <span
+                  class="size-[2.2cqw] shrink-0 rounded-sm"
+                  style={`background:${card.color}`}
+                />
+                <span class="truncate">{card.file}</span>
+              </div>
+              <div class="preview">
+                <div class="truncate">{card.title}</div>
+                <div class="truncate">{card.code[0]}</div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </div>
+</section>
