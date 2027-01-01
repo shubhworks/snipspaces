@@ -19,11 +19,13 @@ pnpm format           # prettier --write
 pnpm test             # vitest (unit + component)
 pnpm e2e              # builds, then playwright against the production build + mock GitHub
                       # (first time: pnpm exec playwright install chromium)
-pnpm build            # production build of web (vite) + api (esbuild bundle) + home site + Cloudflare headers file
+pnpm build            # production build of web (vite) + api (esbuild bundle) + home site, put together in
+                      # dist/cloudflare with the headers file
 pnpm check            # typecheck + lint + test + build + Worker bundle check (before every commit to main;
                       # Cloudflare runs it before deploying)
 pnpm e2e:cloudflare   # the browser tests on the Cloudflare Workers runtime, with the mock GitHub
-pnpm e2e:site         # builds, then playwright against the built home site with the live CSP
+pnpm e2e:site         # builds, then playwright against the home site and the two addresses on the
+                      # Workers runtime (localhost = site, app.localhost = app)
 pnpm check:licenses   # dependency license policy (license-exceptions.json); runs in CI
                       # (passes while exceptions are still marked "pending": read its list)
 ```
@@ -33,7 +35,8 @@ pnpm check:licenses   # dependency license policy (license-exceptions.json); run
 ```
 apps/web/         Vite + React + TypeScript SPA (the workspace UI)
 apps/api/         Hono server: OAuth, GitHub proxy, static hosting in production
-apps/site/        Astro + Tailwind home site for snipspaces.dev (not deployed yet, D-080)
+apps/site/        Astro + Tailwind home site for snipspaces.dev, with the legal, security and contact
+                  pages (D-083, docs/DEPLOY.md)
 packages/shared/  zod schemas, shared types, description-convention parser, secret-scan rules
 docs/             ARCHITECTURE.md, API_NOTES.md, SETUP.md, DEPLOY.md, KEYBINDINGS.md, DECISIONS.md, QUALITY.md
 wrangler.jsonc    the live site (Cloudflare Workers); Dockerfile + docker-compose.yml for your own server
@@ -70,9 +73,9 @@ These are in the parent folder, next to this repo, and are not git-tracked. Do n
 
 ### Live address and deployment
 
-- The app accepts one address only: `APP_URL` in `wrangler.jsonc` sets both the sign-in redirect URI and the Origin check. Before changing it, add `<new address>/api/auth/callback` to the live GitHub OAuth app, and keep the old one there until the new code is live (D-077).
+- The app accepts one address only: `APP_URL` in `wrangler.jsonc` sets both the sign-in redirect URI and the Origin check (`SITE_URL`, the home site, may only post the contact form, D-083). Before changing it, add `<new address>/api/auth/callback` to the live GitHub OAuth app, and keep the old one there until the new code is live (D-077).
 - Drafts, settings and the gist cache belong to one address (browser storage) and do not move with the domain. Warn the human, so people can save to GitHub first.
-- `snipspaces.dev` is a Custom Domain set in the Cloudflare dashboard. Do not add `routes` to `wrangler.jsonc` without listing it there, and keep `/` in `run_worker_first`: the old `workers.dev` address needs it to forward its front page.
+- `snipspaces.dev` (home site) and `app.snipspaces.dev` (app) are Custom Domains set in the Cloudflare dashboard. Do not add `routes` to `wrangler.jsonc` without listing it there, and keep `/` in `run_worker_first`: the old `workers.dev` address needs it to forward its front page.
 
 ### GitHub API etiquette (the project's core promise is "never hit the limit")
 
@@ -97,7 +100,7 @@ These are in the parent folder, next to this repo, and are not git-tracked. Do n
 - Product name: SnipSpaces. Do not use the GitHub logo, Octocat, the VS Code logo or the words "VS Code" / "Visual Studio Code" in UI, domain, repo name or marketing copy. "for GitHub Gists" as plain descriptive text is fine. One exception (D-082, the human's choice): the home site marks the link to the developer's own GitHub profile with the unaltered GitHub logo, as GitHub's brand guidelines allow. Nowhere else.
 - Footer states: "SnipSpaces is not affiliated with GitHub or Microsoft."
 - Public text (app, website, README, launch posts) must never say the server cannot see tokens or gists: both pass through it. Say they are not stored or logged.
-- The Privacy and Cookies pages describe what the code does. Change them in the same commit as anything that alters what is stored, logged or sent (D-064).
+- The Privacy and Cookies pages (`apps/site/src/pages/`) describe what the code does. Change them in the same commit as anything that alters what is stored, logged or sent (D-064).
 - Icons: `@vscode/codicons` (verify license, attribution required if CC BY) for the UI, and `material-icon-theme` (MIT) for file types only, via `lib/file-icons.ts`; never ship the logos excluded in `file-icons.plugin.ts` (D-058). Keep a generated third-party licenses page.
 - Only MIT / Apache-2.0 / BSD / ISC dependencies unless the human approves otherwise. CI checks this.
 

@@ -119,7 +119,7 @@ export async function createApp(deps: AppDependencies): Promise<Hono<AppEnv>> {
       onError: (c) => jsonError(c, 413, 'payload_too_large', 'Request body is too large.'),
     }),
   );
-  app.use('/api/*', csrfProtection(config.appUrl));
+  app.use('/api/*', csrfProtection(config.appUrl, config.siteUrl));
 
   app.route('/api/auth', createAuthRoutes(services));
   app.route('/api/github', createGitHubProxy(services));

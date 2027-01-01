@@ -11,6 +11,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@snipspaces/shared": "workspace:*",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.5",
     "bootstrap-icons": "^1.13.2",

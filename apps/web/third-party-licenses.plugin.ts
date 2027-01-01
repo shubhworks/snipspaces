@@ -1,6 +1,6 @@
 /**
  * `/licenses.json`: every package that ships with the app (web and server), with its licence text,
- * collected at build time so it cannot go stale. The Licenses page shows it.
+ * collected at build time so it cannot go stale. The home site's Licenses page shows the same list.
  */
 import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync } from 'node:fs';
@@ -26,8 +26,18 @@ function textIn(directory: string): string {
     .join('\n\n----------\n\n');
 }
 
-function collect(): string {
-  const workspace = fileURLToPath(new URL('../..', import.meta.url));
+export interface ThirdPartyPackage {
+  name: string;
+  version: string;
+  license: string;
+  homepage: string;
+  text: string;
+}
+
+/** The list as JSON. The home site's Licenses page is built from it too. */
+export function collectThirdPartyLicenses(
+  workspace = fileURLToPath(new URL('../..', import.meta.url)),
+): string {
   const output = execFileSync('pnpm', ['licenses', 'list', '--prod', '--json', '-r'], {
     cwd: workspace,
     encoding: 'utf8',
@@ -48,7 +58,7 @@ function collect(): string {
 
 export function thirdPartyLicenses(): Plugin {
   let cached: string | undefined;
-  const json = () => (cached ??= collect());
+  const json = () => (cached ??= collectThirdPartyLicenses());
   return {
     name: 'snipspaces:third-party-licenses',
     configureServer(server) {

@@ -1,0 +1,257 @@
+---
+/** Who builds SnipSpaces and how to reach them. */
+import { CSRF_HEADER, CSRF_HEADER_VALUE } from '@snipspaces/shared/api-types';
+import { CONTACT_LIMITS, CONTACT_TOPICS } from '@snipspaces/shared/contact';
+import BugIcon from 'bootstrap-icons/icons/bug.svg';
+import CopyIcon from 'bootstrap-icons/icons/copy.svg';
+import MailIcon from 'bootstrap-icons/icons/envelope.svg';
+import PinIcon from 'bootstrap-icons/icons/geo-alt.svg';
+import Globe from 'bootstrap-icons/icons/globe2.svg';
+import BulbIcon from 'bootstrap-icons/icons/lightbulb.svg';
+import SendIcon from 'bootstrap-icons/icons/send.svg';
+import ShieldIcon from 'bootstrap-icons/icons/shield-lock.svg';
+import YouTubeLogo from 'bootstrap-icons/icons/youtube.svg';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { CONTACT_EMAIL, COUNTRY } from '../config';
+import { PROFILE, TOPICS } from '../data/contact';
+import { DEVELOPER } from '../data/developer';
+import Base from '../layouts/Base.astro';
+
+const youtube = DEVELOPER.links.find((link) => link.label === 'YouTube');
+const links = [
+  { label: 'Website', url: DEVELOPER.website, Logo: Globe, glow: '#4aa3ff' },
+  ...(youtube ? [{ label: 'YouTube', url: youtube.url, Logo: YouTubeLogo, glow: '#ff0033' }] : []),
+];
+const icons = { bug: BugIcon, feature: BulbIcon, privacy: ShieldIcon };
+const hello = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Hello from SnipSpaces')}`;
+---
+
+<Base
+  title="Contact | SnipSpaces"
+  description="No ticket queue, no bots. Your message comes straight to me, the person who maintains SnipSpaces."
+>
+  <Header />
+  <main id="main" class="contact-page">
+    <p class="kicker" aria-hidden="true">
+      // contact
+    </p>
+    <h1 class="display mt-3 text-5xl sm:text-6xl">
+      Talk to the <span class="serif">developer</span>
+    </h1>
+    <p class="text-muted mt-4 text-lg leading-relaxed">
+      No ticket queue, no bots. Your message comes straight to me, the person who maintains
+      SnipSpaces.
+    </p>
+
+    <section aria-labelledby="developer-name" class="contact-window mt-10" data-reveal>
+      <div class="border-line flex border-b bg-[#252526]" aria-hidden="true">
+        <span class="border-blue border-t-2 bg-[#1e1e1e] px-4 py-2 font-mono text-xs">
+          developer.md
+        </span>
+      </div>
+      <div class="flex flex-col items-center gap-8 p-6 text-center sm:flex-row sm:items-start sm:p-8 sm:text-left">
+        <img
+          class="border-blue size-44 shrink-0 rounded-full border-[3px] object-cover p-px"
+          src={DEVELOPER.photo}
+          alt={DEVELOPER.name}
+          width="176"
+          height="176"
+        />
+        <div class="min-w-0 flex-1">
+          <h2 id="developer-name" class="text-2xl font-semibold">
+            {DEVELOPER.name}
+          </h2>
+          <p class="text-blue font-mono text-sm">{PROFILE.role}</p>
+          <p class="text-muted mt-1 flex items-center justify-center gap-1.5 text-sm sm:justify-start">
+            <PinIcon width="14" height="14" aria-hidden="true" />
+            {COUNTRY}
+          </p>
+          <p class="mt-4 leading-relaxed">{PROFILE.bio}</p>
+          <div class="mt-6 flex flex-wrap items-center justify-center gap-3 sm:justify-start">
+            <a class="button button-primary" href={hello}>
+              <MailIcon width="16" height="16" aria-hidden="true" />
+              Email me
+            </a>
+            <button class="button button-ghost" type="button" data-copy-email={CONTACT_EMAIL}>
+              <CopyIcon width="16" height="16" aria-hidden="true" />
+              <span data-copy-label>Copy address</span>
+            </button>
+            <span role="status" class="sr-only" data-copy-status></span>
+          </div>
+          <p class="text-muted mt-3 text-sm break-words">{CONTACT_EMAIL}</p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="find-me" class="mt-14">
+      <h2 id="find-me" class="text-xl font-semibold">
+        Find me online
+      </h2>
+      <ul class="mt-4 grid gap-3 sm:grid-cols-2">
+        {links.map(({ label, url, Logo, glow }) => (
+          <li class="min-w-0">
+            <a
+              class="link-tile"
+              style={`--glow:${glow}`}
+              href={url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="link-mark">
+                <Logo width="20" height="20" aria-hidden="true" />
+              </span>
+              <span class="min-w-0 flex-1">
+                <span class="block font-semibold">{label}</span>
+                <span class="text-muted block truncate font-mono text-xs">
+                  {url.replace(/^https:\/\/(www\.)?/, '')}
+                </span>
+              </span>
+              <span class="link-arrow" aria-hidden="true">
+                ↗
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="topics" class="mt-14">
+      <h2 id="topics" class="text-xl font-semibold">
+        What can I help with?
+      </h2>
+      <p class="text-muted mt-1">Pick one and write to me right here.</p>
+      <noscript>
+        <p class="mt-3">The form needs JavaScript. You can email {CONTACT_EMAIL} instead.</p>
+      </noscript>
+      <ul class="mt-4 grid gap-3 md:grid-cols-3">
+        {TOPICS.map((topic) => {
+          const Icon = icons[topic.id];
+          return (
+            <li>
+              <button
+                class="topic"
+                type="button"
+                aria-pressed="false"
+                data-topic={topic.id}
+                data-heading={topic.title}
+                data-label={CONTACT_TOPICS[topic.id]}
+                data-prompt={topic.prompt}
+              >
+                <span class="text-blue">
+                  <Icon width="22" height="22" aria-hidden="true" />
+                </span>
+                <span class="mt-2 block font-semibold">{topic.title}</span>
+                <span class="text-muted mt-1 block text-sm">{topic.text}</span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+
+      <div class="contact-window mt-3 p-6" data-contact hidden>
+        <form
+          method="post"
+          data-csrf-header={CSRF_HEADER}
+          data-csrf-value={CSRF_HEADER_VALUE}
+          data-email={CONTACT_EMAIL}
+        >
+          <p class="mb-4 flex items-center gap-2 font-semibold" data-form-heading></p>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <label class="block">
+              <span class="mb-1 block text-sm">Your name</span>
+              <input
+                class="field"
+                name="name"
+                required
+                maxlength={CONTACT_LIMITS.name}
+                autocomplete="name"
+              />
+            </label>
+            <label class="block">
+              <span class="mb-1 block text-sm">Your email</span>
+              <input
+                class="field"
+                name="email"
+                type="email"
+                required
+                maxlength={CONTACT_LIMITS.email}
+                autocomplete="email"
+              />
+            </label>
+          </div>
+          <label class="mt-4 block">
+            <span class="mb-1 block text-sm">Subject</span>
+            <input class="field" name="subject" required maxlength={CONTACT_LIMITS.subject} />
+          </label>
+          <label class="mt-4 block">
+            <span class="mb-1 block text-sm">Message</span>
+            <textarea
+              class="field resize-y"
+              name="message"
+              required
+              minlength={CONTACT_LIMITS.shortestMessage}
+              maxlength={CONTACT_LIMITS.message}
+              rows="6"
+            ></textarea>
+          </label>
+          {/* A trap for programs that fill in every box; people never see or reach it. */}
+          <div aria-hidden="true" class="absolute -left-[9999px]">
+            <label>
+              Website
+              <input name="website" tabindex="-1" autocomplete="off" />
+            </label>
+          </div>
+
+          <div role="alert" class="mt-4 rounded-lg border border-[#f85149] p-4" data-failed hidden>
+            <p class="text-[#ff7b72]" data-reason></p>
+            <p class="mt-1">Your message is still here. You can also send it yourself:</p>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <a class="button button-ghost" data-mailto href={`mailto:${CONTACT_EMAIL}`}>
+                <MailIcon width="16" height="16" aria-hidden="true" />
+                Open in my email app
+              </a>
+              <button class="button button-ghost" type="button" data-copy-message>
+                <CopyIcon width="16" height="16" aria-hidden="true" />
+                Copy message
+              </button>
+            </div>
+          </div>
+
+          <div class="mt-5 flex flex-wrap items-center gap-4">
+            <button class="button button-primary" type="submit">
+              <SendIcon width="16" height="16" aria-hidden="true" />
+              <span data-send-label>Send message</span>
+            </button>
+            <p class="text-muted text-sm">
+              Used only to answer you: see the{' '}
+              <a class="underline" href="/privacy">
+                Privacy Policy
+              </a>
+              .
+            </p>
+          </div>
+        </form>
+
+        <div role="status" class="text-center" data-sent hidden>
+          <p class="text-lg font-semibold">
+            <span class="text-[#3fb950]" aria-hidden="true">
+              ✓{' '}
+            </span>
+            Message sent. Thank you!
+          </p>
+          <p class="text-muted mt-1">
+            I will reply to <span data-sent-to></span>.
+          </p>
+          <button class="button button-ghost mt-5" type="button" data-again>
+            Send another message
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+  <script>
+    import '../scripts/contact';
+  </script>
+</Base>

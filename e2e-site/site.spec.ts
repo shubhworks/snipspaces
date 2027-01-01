@@ -1,15 +1,5 @@
-import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-
-/** Uncaught errors, console errors and CSP violations: none are allowed. */
-function watch(page: Page): string[] {
-  const problems: string[] = [];
-  page.on('pageerror', (error) => problems.push(error.message));
-  page.on('console', (message) => {
-    if (message.type() === 'error') problems.push(message.text());
-  });
-  return problems;
-}
+import { expectNoA11yViolations, watch } from './watch';
 
 /** Scrolls down a screen at a time, so everything that waits to be seen has been. */
 async function scrollThrough(page: Page): Promise<void> {
@@ -51,12 +41,7 @@ for (const [label, width, height] of [
 test('has no accessibility violations', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
-  const results = await new AxeBuilder({ page })
-    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
-    .analyze();
-  expect(results.violations.map((v) => `${v.id}: ${v.nodes[0]?.target.join(' ') ?? ''}`)).toEqual(
-    [],
-  );
+  await expectNoA11yViolations(page);
 });
 
 test('tells search engines what the page is', async ({ page, request }) => {

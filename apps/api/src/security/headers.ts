@@ -76,7 +76,7 @@ export function securityHeaders(options: { isProduction: boolean }): MiddlewareH
 }
 
 /**
- * The `_headers` file for Cloudflare's static file server, which serves the built web app there
+ * The `_headers` file for Cloudflare's static file server, which serves the built files there
  * (the Node server sets the same headers itself).
  */
 export function cloudflareHeadersFile(): string {
@@ -89,7 +89,11 @@ export function cloudflareHeadersFile(): string {
     '/',
     '  Cache-Control: no-cache',
     '',
+    // Files with a hash in their name: the app's and the home site's.
     '/assets/*',
+    '  Cache-Control: public, max-age=31536000, immutable',
+    '',
+    '/_astro/*',
     '  Cache-Control: public, max-age=31536000, immutable',
     '',
   ].join('\n');

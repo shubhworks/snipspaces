@@ -9,7 +9,9 @@ interface Props {
 }
 
 const { title = TITLE, description = DESCRIPTION, noindex = false } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site).href;
+// Pages are built as files (privacy.html) and served without the ending.
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/^\/index$/, '/');
+const canonical = new URL(path, Astro.site).href;
 const image = new URL('/brand/og-image.png', Astro.site).href;
 ---
 

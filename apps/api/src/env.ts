@@ -13,6 +13,8 @@ export interface AppConfig {
   port: number;
   /** Browser-facing origin, no trailing slash, e.g. http://localhost:5173 */
   appUrl: string;
+  /** The home site's origin, when set (D-083). */
+  siteUrl?: string;
   github: {
     clientId: string;
     clientSecret: string;
@@ -43,6 +45,22 @@ const emptyToUndefined = (value: unknown) =>
   typeof value === 'string' && value.trim() === '' ? undefined : value;
 
 const optionalString = z.preprocess(emptyToUndefined, z.string().optional());
+
+/** An address with nothing after the host: what a browser calls an origin. */
+const origin = (name: string) =>
+  z
+    .url({ protocol: /^https?$/, error: `${name} must be an http(s) URL` })
+    .transform((value, ctx) => {
+      const url = new URL(value);
+      if (url.pathname !== '/' || url.search !== '' || url.hash !== '') {
+        ctx.addIssue({
+          code: 'custom',
+          message: `${name} must be an origin only (no path, query or fragment)`,
+        });
+        return z.NEVER;
+      }
+      return url.origin;
+    });
 
 const booleanFlag = z.preprocess(
   emptyToUndefined,
@@ -79,23 +97,9 @@ const envSchema = z
       z.enum(['development', 'test', 'production']).default('development'),
     ),
     PORT: z.preprocess(emptyToUndefined, z.coerce.number().int().min(1).max(65535).default(8787)),
-    APP_URL: z.preprocess(
-      emptyToUndefined,
-      z
-        .url({ protocol: /^https?$/, error: 'APP_URL must be an http(s) URL' })
-        .default('http://localhost:5173')
-        .transform((value, ctx) => {
-          const url = new URL(value);
-          if (url.pathname !== '/' || url.search !== '' || url.hash !== '') {
-            ctx.addIssue({
-              code: 'custom',
-              message: 'APP_URL must be an origin only (no path, query or fragment)',
-            });
-            return z.NEVER;
-          }
-          return url.origin;
-        }),
-    ),
+    APP_URL: z.preprocess(emptyToUndefined, origin('APP_URL').default('http://localhost:5173')),
+    /** The home site's address, when it is not the app's (the contact form is posted from it). */
+    SITE_URL: z.preprocess(emptyToUndefined, origin('SITE_URL').optional()),
     GITHUB_CLIENT_ID: optionalString,
     GITHUB_CLIENT_SECRET: optionalString,
     SESSION_SECRET: secret('SESSION_SECRET'),
@@ -160,12 +164,14 @@ const envSchema = z
         message: 'SESSION_SECRET is required (generate with: openssl rand -base64 32)',
       });
     }
-    if (isProduction && !env.APP_URL.startsWith('https://')) {
-      ctx.addIssue({
-        code: 'custom',
-        path: ['APP_URL'],
-        message: 'APP_URL must use https in production',
-      });
+    for (const name of ['APP_URL', 'SITE_URL'] as const) {
+      if (isProduction && env[name] !== undefined && !env[name].startsWith('https://')) {
+        ctx.addIssue({
+          code: 'custom',
+          path: [name],
+          message: `${name} must use https in production`,
+        });
+      }
     }
   });
 
@@ -191,6 +197,7 @@ export function loadConfig(env: Record<string, string | undefined>): AppConfig {
     isProduction: e.NODE_ENV === 'production',
     port: e.PORT,
     appUrl: e.APP_URL,
+    ...(e.SITE_URL ? { siteUrl: e.SITE_URL } : {}),
     github: {
       clientId: e.GITHUB_CLIENT_ID ?? MOCK_CLIENT_ID,
       clientSecret: e.GITHUB_CLIENT_SECRET ?? MOCK_CLIENT_SECRET,

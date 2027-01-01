@@ -1,14 +1,9 @@
 import { AUTH_ERROR_MESSAGES, isAuthErrorCode } from '@snipspaces/shared/api-types';
-import { useEffect, useState, type ReactNode } from 'react';
-import { ContactPage } from '@/components/contact/ContactPage';
-import { CookiesPage } from '@/components/legal/CookiesPage';
-import { LicensesPage } from '@/components/legal/LicensesPage';
-import { PrivacyPage } from '@/components/legal/PrivacyPage';
-import { SecurityPage } from '@/components/legal/SecurityPage';
-import { TermsPage } from '@/components/legal/TermsPage';
+import { useEffect, useState } from 'react';
 import { LoginScreen } from '@/components/login/LoginScreen';
 import { Workbench } from '@/components/workbench/Workbench';
 import { followSignOutFromOtherTabs } from '@/features/sign-out';
+import { goTo, SITE_ORIGIN, SITE_PAGES } from '@/features/site-pages';
 import { useSessionStore } from '@/stores/session';
 
 /** Reads `?auth_error=` once and removes it from the address bar. */
@@ -61,19 +56,25 @@ function Shell() {
   }
 }
 
-/** Pages anyone can read, signed in or not, at any window width. */
-const PAGES: Record<string, () => ReactNode> = {
-  '/security': () => <SecurityPage />,
-  '/privacy': () => <PrivacyPage />,
-  '/terms': () => <TermsPage />,
-  '/cookies': () => <CookiesPage />,
-  '/licenses': () => <LicensesPage />,
-  '/contact': () => <ContactPage />,
-};
+/** An address that the home site answers, which this server does not have. */
+function OnTheHomeSite({ path }: { path: string }) {
+  const address = `${SITE_ORIGIN}${path}`;
+  useEffect(() => {
+    // Never onto the address we are already at: that would go round for ever.
+    if (window.location.origin !== SITE_ORIGIN) goTo(address);
+  }, [address]);
+  return (
+    <main className="p-8">
+      <a href={address} className="underline">
+        Continue to {address}
+      </a>
+    </main>
+  );
+}
 
 export function App() {
-  const page = PAGES[window.location.pathname];
-  if (page) return page();
+  const { pathname } = window.location;
+  if (SITE_PAGES.has(pathname)) return <OnTheHomeSite path={pathname} />;
   return (
     <>
       <DesktopOnlyNotice />

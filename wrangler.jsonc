@@ -1,25 +1,40 @@
-// Cloudflare Workers: one Worker serves the website and the API (docs/DEPLOY.md).
+// Cloudflare Workers: one Worker serves the home site, the app and the API (docs/DEPLOY.md).
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "snipspaces",
   "main": "apps/api/src/worker.ts",
   "compatibility_date": "2026-12-01",
-  // snipspaces.dev is a Custom Domain, connected in the dashboard. The free address stays on: it
-  // forwards to it.
+  // snipspaces.dev and app.snipspaces.dev are Custom Domains, connected in the dashboard. The free
+  // address stays on: it forwards to the app.
   "workers_dev": true,
   "preview_urls": false,
   "send_metrics": false,
   "assets": {
-    "directory": "apps/web/dist",
+    // The app with the home site beside it (scripts/cloudflare-assets.mjs).
+    "directory": "dist/cloudflare",
     "binding": "ASSETS",
-    // "/" so that the old workers.dev address can send people on (D-077).
-    "run_worker_first": ["/", "/api/*", "/healthz"],
+    // "/" so that the old workers.dev address can send people on (D-077). It and the home site's
+    // pages depend on which address was asked for (D-083).
+    "run_worker_first": [
+      "/",
+      "/api/*",
+      "/healthz",
+      "/security",
+      "/privacy",
+      "/terms",
+      "/cookies",
+      "/licenses",
+      "/contact",
+      "/_site/*",
+    ],
   },
   // Secrets (GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET, SESSION_SECRET) are set in the dashboard.
   "vars": {
     "NODE_ENV": "production",
-    // The address people open. Change it here when the app moves to another domain.
-    "APP_URL": "https://snipspaces.dev",
+    // The app's address: sign-in and saving work only there.
+    "APP_URL": "https://app.snipspaces.dev",
+    // The home site's address (docs/DEPLOY.md).
+    "SITE_URL": "https://snipspaces.dev",
     // Where the contact form's mail goes (the Resend account's own address). The key is a secret.
     "CONTACT_TO": "business.imshubh@gmail.com",
   },

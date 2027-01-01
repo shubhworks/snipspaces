@@ -22,6 +22,7 @@ describe('security headers', () => {
     }
     expect(file).toContain(`Content-Security-Policy: ${CONTENT_SECURITY_POLICY}`);
     expect(file).toContain('/assets/*\n  Cache-Control: public, max-age=31536000, immutable');
+    expect(file).toContain('/_astro/*\n  Cache-Control: public, max-age=31536000, immutable');
     expect(file).toContain('\n/\n  Cache-Control: no-cache\n');
     // Cloudflare ignores longer lines.
     for (const line of file.split('\n')) expect(line.length).toBeLessThan(2000);

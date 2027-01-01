@@ -1,6 +1,10 @@
 /**
- * The app on Cloudflare Workers. Cloudflare serves the built web files before this code runs
- * (wrangler.jsonc): only /, /api/*, /healthz and addresses with no matching file arrive here.
+ * The app and the home site on Cloudflare Workers. Cloudflare serves built files before this code
+ * runs (wrangler.jsonc): only the paths listed in run_worker_first, and addresses with no matching
+ * file, arrive here.
+ *
+ * One Worker answers both addresses (D-083). The home site's pages are kept under /_site/ and shown
+ * at their own paths. While SITE_URL is not set, the app and those pages share APP_URL.
  */
 import { createApp, type AppDependencies } from './app.ts';
 import { ConfigError, loadConfig, type AppConfig } from './env.ts';
@@ -51,23 +55,70 @@ function movedTo(url: URL, env: WorkerEnv): string | null {
   return origin === url.origin ? null : `${origin}${url.pathname}${url.search}`;
 }
 
+/** The pages that belong to the home site (apps/site). */
+const SITE_PAGES = new Set([
+  '/security',
+  '/privacy',
+  '/terms',
+  '/cookies',
+  '/licenses',
+  '/contact',
+]);
+
+/** The two addresses, once the home site has one of its own. */
+function separate(env: WorkerEnv): { app: URL; site: URL } | null {
+  const { APP_URL: app, SITE_URL: site } = env;
+  if (typeof app !== 'string' || !URL.canParse(app)) return null;
+  if (typeof site !== 'string' || !URL.canParse(site)) return null;
+  const both = { app: new URL(app), site: new URL(site) };
+  return both.app.host === both.site.host ? null : both;
+}
+
 function redirect(location: string): Response {
   const headers = new Headers({ Location: location, 'Cache-Control': 'no-store' });
   setSecurityHeaders(headers, { isProduction: true });
   return new Response(null, { status: 301, headers });
 }
 
-/** Addresses with no file: the app's own pages (/privacy) get index.html, missing files a 404. */
+const isProduction = (env: WorkerEnv) => env.NODE_ENV === 'production';
+
+/** A page's response: checked again on every visit, with the security headers. */
+function asPage(found: Response, env: WorkerEnv, status?: number): Response {
+  // A copy, so its headers can be changed.
+  const response = new Response(
+    found.body,
+    status === undefined ? found : { status, headers: found.headers },
+  );
+  response.headers.set('Cache-Control', 'no-cache');
+  setSecurityHeaders(response.headers, { isProduction: isProduction(env) });
+  return response;
+}
+
 async function page(request: Request, env: WorkerEnv): Promise<Response> {
   const url = new URL(request.url);
-  const isPage =
-    (request.method === 'GET' || request.method === 'HEAD') && !/\.[a-z0-9]+$/i.test(url.pathname);
-  const found = isPage
-    ? await env.ASSETS.fetch(new Request(new URL('/', url), request))
-    : new Response('Not found.', { status: 404 });
-  const response = new Response(found.body, found); // a copy, so its headers can be changed
-  response.headers.set('Cache-Control', 'no-cache');
-  setSecurityHeaders(response.headers, { isProduction: env.NODE_ENV === 'production' });
+  const path = url.pathname.replace(/(.)\/$/, '$1'); // "/privacy/" is "/privacy"
+  const read = request.method === 'GET' || request.method === 'HEAD';
+  const both = separate(env);
+  const onSite = both !== null && url.host === both.site.host;
+  const file = (name: string) => env.ASSETS.fetch(new Request(new URL(name, url), request));
+
+  if (read && SITE_PAGES.has(path)) {
+    if (both !== null && !onSite) return redirect(`${both.site.origin}${path}${url.search}`);
+    return asPage(await file(`/_site${path}`), env);
+  }
+  if (onSite) {
+    if (read && path === '/') return asPage(await file('/_site/'), env);
+    // Asked for without the visitor's headers: a "not modified" answer would not be a 404 page.
+    return asPage(await env.ASSETS.fetch(new Request(new URL('/_site/404', url))), env, 404);
+  }
+  // The app: its own addresses get index.html, missing files a 404.
+  const isAppPage = read && !/\.[a-z0-9]+$/i.test(url.pathname);
+  const response = asPage(
+    isAppPage ? await file('/') : new Response('Not found.', { status: 404 }),
+    env,
+  );
+  // Search engines should list the home site, not the app beside it.
+  if (both !== null) response.headers.set('X-Robots-Tag', 'noindex');
   return response;
 }
 

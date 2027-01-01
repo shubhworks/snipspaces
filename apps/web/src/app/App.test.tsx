@@ -2,8 +2,15 @@ import 'fake-indexeddb/auto';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { TooltipProvider } from '@/components/ui/Tooltip';
+import { goTo } from '@/features/site-pages';
+import type * as SitePages from '@/features/site-pages';
 import { useSessionStore } from '@/stores/session';
 import { App } from './App';
+
+vi.mock('@/features/site-pages', async (original) => ({
+  ...(await original<typeof SitePages>()),
+  goTo: vi.fn(),
+}));
 
 const SECRET_GIST = {
   id: 'aaaa1111',
@@ -109,17 +116,16 @@ describe('App', () => {
     expect(screen.getByRole('tab', { name: 'Explorer' })).toHaveAttribute('aria-selected', 'true');
   });
 
-  it.each([
-    ['/security', 'Security'],
-    ['/privacy', 'Privacy Policy'],
-    ['/terms', 'Terms of Service'],
-    ['/cookies', 'Cookies'],
-    ['/licenses', 'Licenses'],
-    ['/contact', 'Talk to the developer'],
-  ])('shows %s to anyone, without signing in', (path, title) => {
-    window.history.replaceState(null, '', path);
-    renderApp();
-    expect(screen.getByRole('heading', { level: 1, name: title })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Contact' })).toHaveAttribute('href', '/contact');
-  });
+  it.each(['/security', '/privacy', '/terms', '/cookies', '/licenses', '/contact'])(
+    'sends %s on to the home site',
+    (path) => {
+      window.history.replaceState(null, '', path);
+      renderApp();
+      expect(goTo).toHaveBeenLastCalledWith(`https://snipspaces.dev${path}`);
+      expect(screen.getByRole('link', { name: /^Continue to/ })).toHaveAttribute(
+        'href',
+        `https://snipspaces.dev${path}`,
+      );
+    },
+  );
 });

@@ -602,3 +602,23 @@ The home site's developer section shows the GitHub, LinkedIn, X and YouTube logo
 developer's own profiles. GitHub's brand guidelines allow its mark as such a link, and not as a product's logo or
 recolored (brand.github.com/foundations/logo), so this is the one exception to "no GitHub logo". The drawings are
 from `bootstrap-icons` (MIT, build-time); its notice belongs on the licenses page when that moves to the site.
+
+## D-083 One Worker answers both addresses; the legal pages move to the home site (2027-01-02)
+
+The human asked for the other pages to move to the home site, ready for `snipspaces.dev` (home) and
+`app.snipspaces.dev` (app).
+
+- **One Worker, not two.** No second Cloudflare project or copied secrets, one deploy switches both, and one
+  rollback undoes it. `scripts/cloudflare-assets.mjs` puts the site beside the app in `dist/cloudflare`, its
+  pages under `/_site/` (both have an `index.html`). The Worker picks by the address asked for.
+- **A switch in the configuration.** Without `SITE_URL` the app stays the front page of `APP_URL` and the new
+  pages sit beside it, so a push before the Cloudflare and GitHub steps breaks nothing. With it, the app is
+  `noindex` and sends those pages on to the site.
+- **Contact form:** posted to the site's own address. That origin may post to `/api/contact` and nothing else.
+- **One copy of each page.** Security, Privacy, Terms, Cookies, Licenses and Contact left `apps/web`; their
+  words are unchanged (Licenses gained the site's icon credit, so the "Last updated" date stays). The app's own
+  links are as before; in development and on your own server they go on to `snipspaces.dev`.
+- **Your own server** (Docker) has the app only. Its legal links lead to the official pages, which describe the
+  official site; `/licenses.json` still ships with the app.
+
+Switched on 2027-01-02: the Custom Domain `app.snipspaces.dev` was added, then `APP_URL` and `SITE_URL` set.

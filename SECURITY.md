@@ -17,4 +17,4 @@ to reach other people's data.
 
 ## What is covered
 
-The code in this repository and the live site, https://snipspaces.dev. Only the latest version is supported.
+The code in this repository and the live site, https://snipspaces.dev and https://app.snipspaces.dev. Only the latest version is supported.

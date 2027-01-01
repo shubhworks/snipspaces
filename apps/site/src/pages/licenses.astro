@@ -1,0 +1,99 @@
+---
+/** Credits and the licences of everything shipped, read when the site is built so it cannot go stale. */
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import {
+  collectThirdPartyLicenses,
+  type ThirdPartyPackage,
+} from '../../../web/third-party-licenses.plugin';
+import Section from '../components/Section.astro';
+import Page from '../layouts/Page.astro';
+
+const { packages } = JSON.parse(collectThirdPartyLicenses(resolve('../..'))) as {
+  packages: ThirdPartyPackage[];
+};
+const bootstrapIcons = readFileSync('node_modules/bootstrap-icons/LICENSE', 'utf8').trim();
+---
+
+<Page
+  accent="Licenses"
+  description="SnipSpaces is built with open-source software. Thank you to its authors."
+>
+  <p>SnipSpaces is built with open-source software. Thank you to its authors.</p>
+
+  <Section title="Icons">
+    <ul>
+      <li>
+        Interface icons:{' '}
+        <a
+          href="https://github.com/microsoft/vscode-codicons"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Codicons
+        </a>{' '}
+        © Microsoft Corporation, licensed{' '}
+        <a
+          href="https://creativecommons.org/licenses/by/4.0/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          CC BY 4.0
+        </a>
+        .
+      </li>
+      <li>
+        File type icons:{' '}
+        <a
+          href="https://github.com/material-extensions/vscode-material-icon-theme"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Material Icon Theme
+        </a>
+        , MIT licence.
+      </li>
+      <li>
+        Icons on this website:{' '}
+        <a href="https://icons.getbootstrap.com" target="_blank" rel="noopener noreferrer">
+          Bootstrap Icons
+        </a>
+        , MIT licence.
+        <details>
+          <summary>Licence text</summary>
+          <pre tabindex="0">{bootstrapIcons}</pre>
+        </details>
+      </li>
+    </ul>
+    <p>
+      Product and language logos used as file icons are trademarks of their owners and only say what
+      type a file is.
+    </p>
+  </Section>
+
+  <Section title="Software">
+    <ul class="plain">
+      {packages.map((p) => (
+        <li>
+          <details>
+            <summary>
+              {p.name} <span class="text-muted">{p.version}</span> · {p.license}
+            </summary>
+            {p.homepage !== '' && (
+              <p>
+                <a href={p.homepage} target="_blank" rel="noopener noreferrer">
+                  {p.homepage}
+                </a>
+              </p>
+            )}
+            {p.text === '' ? (
+              <p>The package ships no licence file; its licence is {p.license}.</p>
+            ) : (
+              <pre tabindex="0">{p.text}</pre>
+            )}
+          </details>
+        </li>
+      ))}
+    </ul>
+  </Section>
+</Page>

@@ -1,13 +1,13 @@
 # Deploying SnipSpaces
 
-The live site runs on **Cloudflare Workers** (free plan) at
-https://snipspaces.dev. The same app also runs as a Docker image on your own server
+The live site runs on **Cloudflare Workers** (free plan): the home site at https://snipspaces.dev and the app at
+https://app.snipspaces.dev. The same app also runs as a Docker image on your own server
 (see "Your own server").
 
 ## Cloudflare (the live site)
 
-One Worker serves the website (`apps/web`) and the API (`apps/api`); `wrangler.jsonc` configures it. Cloudflare
-builds and deploys every push to `main`.
+One Worker serves the home site (`apps/site`), the app (`apps/web`) and the API (`apps/api`); `wrangler.jsonc`
+configures it. Cloudflare builds and deploys every push to `main`.
 
 ### First deploy
 
@@ -33,7 +33,7 @@ builds and deploys every push to `main`.
    Then select **Deploy**. Until the secrets exist, the site loads but says the server is not set up.
 
 The OAuth App's redirect URI must be exactly
-`https://snipspaces.dev/api/auth/callback`.
+`https://app.snipspaces.dev/api/auth/callback`.
 
 **If the first build fails while setting up Node:** the project asks for Node 26 (`.nvmrc`). Change that
 file to `24`, commit and push; the build and tests were verified on 24 too.
@@ -58,8 +58,8 @@ codes and file links (D-061). Do not turn it on.
 
 ### The domain
 
-`snipspaces.dev` is registered at Name.com (until 23 December 2027) and uses Cloudflare's nameservers. It is a
-**Custom Domain** of the Worker (**Settings** > **Domains & Routes**), set in the dashboard and not in
+`snipspaces.dev` is registered at Name.com (until 23 December 2027) and uses Cloudflare's nameservers. It and
+`app.snipspaces.dev` are **Custom Domains** of the Worker (the **Domains** tab), set in the dashboard and not in
 `wrangler.jsonc`. The old address, `snipspaces.shubhashish.workers.dev`, forwards its pages there (D-077).
 
 To move to another domain:
@@ -67,10 +67,30 @@ To move to another domain:
 1. Ask people to save unsaved work to GitHub first: drafts and settings are kept per address.
 2. Add the domain to Cloudflare (**Domains** > **Add domain** > **Connect an existing domain**), change the
    nameservers where it was bought, and wait for **Active**.
-3. `snipspaces` > **Settings** > **Domains & Routes** > **Add** > **Custom Domain**.
+3. `snipspaces` > **Domains** tab > **Add Domain**.
 4. In the GitHub OAuth App: **add** the new redirect URI and keep the old one until step 5 is live.
 5. In the code: `APP_URL` in `wrangler.jsonc`, and the `og:url` / `og:image` addresses in
    `apps/web/index.html`. Push.
+
+### Two addresses: the home site and the app (D-083)
+
+`wrangler.jsonc` sets `APP_URL` (the app) and `SITE_URL` (the home site). Without `SITE_URL`, the app is the front
+page of `APP_URL`, with the legal, security and contact pages beside it. This is how the app moved from
+`snipspaces.dev` to `app.snipspaces.dev`, and how to move again:
+
+1. In the app: save every draft to GitHub, then **Sign Out**. Drafts, settings and the cached gists are kept per
+   address and do not move.
+2. GitHub, organization **Settings** > **Developer settings** > **OAuth Apps** > SnipSpaces: **Add callback URL**
+   `https://app.snipspaces.dev/api/auth/callback`. Keep the old one. **Update application**.
+3. Cloudflare, `snipspaces` > **Domains** tab > **Add Domain**:
+   `app.snipspaces.dev`. Sign-in does not work there until step 4 is live.
+4. In `wrangler.jsonc`, set `"APP_URL": "https://app.snipspaces.dev"` and add
+   `"SITE_URL": "https://snipspaces.dev"`. Commit and push.
+5. Check: `snipspaces.dev` shows the home page, sign-in works on `app.snipspaces.dev`, and the contact form on
+   `snipspaces.dev/contact` arrives.
+
+To undo: **Deployments** > the earlier version > **Rollback**. Anything left in the browser at the old address is
+there again.
 
 ### Limits (free plan)
 

@@ -1,0 +1,32 @@
+---
+/** The frame of a page that is mostly text: legal, security and licenses. */
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { LAST_UPDATED } from '../config';
+import Base from './Base.astro';
+
+interface Props {
+  /** The title, in two parts: plain, then in italic serif. */
+  lead?: string;
+  accent: string;
+  description: string;
+}
+
+const { lead, accent, description } = Astro.props;
+const title = lead ? `${lead} ${accent}` : accent;
+---
+
+<Base title={`${title} | SnipSpaces`} description={description}>
+  <Header />
+  <main id="main" class="prose-page">
+    <p class="kicker" aria-hidden="true">
+      // {title.toLowerCase()}
+    </p>
+    <h1 class="display mt-3 text-5xl sm:text-6xl">
+      {lead} <span class="serif">{accent}</span>
+    </h1>
+    <p class="updated">Last updated: {LAST_UPDATED}</p>
+    <slot />
+  </main>
+  <Footer />
+</Base>

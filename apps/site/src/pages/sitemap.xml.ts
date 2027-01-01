@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 
 // Add each public page here when it is added.
-const PATHS = ['/'];
+const PATHS = ['/', '/security', '/privacy', '/terms', '/cookies', '/licenses', '/contact'];
 
 export const GET: APIRoute = ({ site }) =>
   new Response(

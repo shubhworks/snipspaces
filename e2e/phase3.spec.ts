@@ -1,6 +1,6 @@
 /**
  * Phase 3: signing out removes this browser's copy (with a warning for unsaved work, and in other
- * tabs too), and the legal pages can be read by anyone. Runs against the mock GitHub.
+ * tabs too). Runs against the mock GitHub. The legal and contact pages are the home site's (e2e-site).
  */
 import type { Page } from '@playwright/test';
 import { expect, expectNoA11yViolations, signIn, test } from './fixtures';
@@ -76,105 +76,4 @@ test('signing out in one tab signs the other tabs out, without a leftover copy',
   await expect(other.getByText('Signed out in another tab.')).toBeVisible();
   await expect.poll(() => databases(page)).not.toContain('snipspaces');
   expect(otherErrors).toEqual([]);
-});
-
-for (const [path, title] of [
-  ['/security', 'Security'],
-  ['/privacy', 'Privacy Policy'],
-  ['/terms', 'Terms of Service'],
-  ['/cookies', 'Cookies'],
-  ['/licenses', 'Licenses'],
-] as const) {
-  test(`${title} is readable without signing in, and passes axe in both themes`, async ({
-    page,
-    cspViolations,
-  }) => {
-    for (const colorScheme of ['dark', 'light'] as const) {
-      await page.emulateMedia({ colorScheme });
-      await page.goto(path);
-      await expect(page.getByRole('heading', { level: 1, name: title })).toBeVisible();
-      await expect(page.getByText('Last updated:')).toBeVisible();
-      if (path === '/licenses') {
-        const react = page.locator('details', { hasText: /^react \d/ });
-        await react.locator('summary').click();
-        await expect(react.locator('pre')).toContainText('Permission is hereby granted');
-        expect(await page.locator('details').count()).toBeGreaterThan(100);
-      }
-      await expectNoA11yViolations(page);
-    }
-    expect(cspViolations).toEqual([]);
-  });
-}
-
-test('security.txt says where to report a problem', async ({ request }) => {
-  const response = await request.get('/.well-known/security.txt');
-  expect(response.status()).toBe(200);
-  expect(response.headers()['content-type']).toContain('text/plain');
-  const body = await response.text();
-  expect(body).toMatch(/^Contact: /m);
-  expect(body).toMatch(/^Expires: \d{4}-\d{2}-\d{2}T/m);
-});
-
-test('the footer leads to the contact page, which passes axe in both themes', async ({
-  page,
-  context,
-  cspViolations,
-}) => {
-  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-  for (const colorScheme of ['dark', 'light'] as const) {
-    await page.emulateMedia({ colorScheme });
-    await page.goto('/');
-    await page.getByRole('link', { name: 'Contact' }).click();
-    await expect(page).toHaveURL(/\/contact$/);
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Talk to the developer');
-    await expectNoA11yViolations(page);
-  }
-  await page.getByRole('button', { name: 'Copy address' }).click();
-  await expect(page.getByRole('button', { name: 'Copied' })).toBeVisible();
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('@');
-  expect(cspViolations).toEqual([]);
-});
-
-test('a visitor writes from the contact page; a failure loses nothing', async ({
-  page,
-  cspViolations,
-  baseURL,
-}) => {
-  const mockControl = (data: object) =>
-    page.request.post('/api/mock-github/__control', {
-      data,
-      headers: { 'x-snipspaces-csrf': '1', Origin: baseURL ?? '' },
-    });
-  await page.goto('/contact');
-  await page.getByRole('button', { name: /Report a bug/ }).click();
-  await expect(page.getByRole('textbox', { name: 'Your name' })).toBeFocused();
-  // Real key presses, Tab between the boxes: the hidden trap is never reached.
-  await page.keyboard.type('Asha');
-  await page.keyboard.press('Tab');
-  await page.keyboard.type('asha@example.test');
-  await page.keyboard.press('Tab');
-  await page.keyboard.type('Saving');
-  await page.keyboard.press('Tab');
-  await page.keyboard.type('Saving a large file did nothing.');
-  await expectNoA11yViolations(page);
-
-  await mockControl({ emailFails: true });
-  await page.getByRole('button', { name: 'Send message' }).click();
-  await expect(page.getByRole('alert')).toContainText('could not be sent');
-  await expect(page.getByRole('textbox', { name: 'Message' })).toHaveValue(
-    'Saving a large file did nothing.',
-  );
-  await expectNoA11yViolations(page);
-
-  await mockControl({ emailFails: false });
-  await page.getByRole('button', { name: 'Send message' }).click();
-  await expect(page.getByText('Message sent. Thank you!')).toBeVisible();
-  await expectNoA11yViolations(page);
-  const { emails } = (await (await page.request.get('/api/mock-github/__control')).json()) as {
-    emails: { reply_to: string; subject: string }[];
-  };
-  expect(emails).toMatchObject([
-    { reply_to: 'asha@example.test', subject: '[SnipSpaces: Bug report] Saving' },
-  ]);
-  expect(cspViolations).toEqual([]);
 });

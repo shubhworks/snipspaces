@@ -43,6 +43,23 @@ describe('contact form', () => {
     expect(mock.emails()).toEqual([]);
   });
 
+  it('takes a message from the home site’s own address, which may do nothing else', async () => {
+    const SITE = 'https://home.example';
+    const { client, mock } = await createHarness({ SITE_URL: SITE });
+    const from = (origin: string) => ({
+      'Content-Type': 'application/json',
+      Origin: origin,
+    });
+    const sent = await client.request('/api/contact', { ...post(message), headers: from(SITE) });
+    expect(sent.status).toBe(200);
+    expect(mock.emails()).toHaveLength(1);
+    const logout = await client.request('/api/auth/logout', {
+      method: 'POST',
+      headers: from(SITE),
+    });
+    expect(logout.status).toBe(403);
+  });
+
   it('refuses incomplete, oversized or unreadable messages', async () => {
     const { client, mock } = await createHarness();
     for (const body of [

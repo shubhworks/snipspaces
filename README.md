@@ -6,7 +6,7 @@ SnipSpaces is a browser-based, editor-style workspace for GitHub Gists: an explo
 local full-text search and revision history, all cached in your browser so the GitHub API quota is barely
 touched. Your gists stay on GitHub; SnipSpaces stores no gist data on any server.
 
-**Live:** https://snipspaces.dev (how it is deployed: [docs/DEPLOY.md](docs/DEPLOY.md)).
+**Live:** https://snipspaces.dev, the app at https://app.snipspaces.dev (how it is deployed: [docs/DEPLOY.md](docs/DEPLOY.md)).
 
 **Status:** v0.1. You can sign in, browse gists as folders, edit and save with conflict protection and a secret
 warning, search everything locally, jump with Quick Open and the command palette, see history as diffs, move and
@@ -28,7 +28,7 @@ Real GitHub sign-in and all other setup steps: [docs/SETUP.md](docs/SETUP.md).
 | `pnpm dev`            | Web (Vite, :5173) and API (Hono, :8787); the web dev server proxies `/api`. |
 | `pnpm dev:mock`       | Same, with the in-process mock GitHub.                                      |
 | `pnpm site`           | The home site (`apps/site`, Astro) on :4321.                                |
-| `pnpm e2e:site`       | Browser tests for the built home site.                                      |
+| `pnpm e2e:site`       | Browser tests for the home site and the two addresses (Workers runtime).    |
 | `pnpm check`          | Typecheck, lint, unit tests, build, Cloudflare bundle check.                |
 | `pnpm e2e`            | Build, then Playwright against the production build and the mock.           |
 | `pnpm e2e:cloudflare` | The same browser tests on the Cloudflare Workers runtime.                   |
@@ -73,5 +73,5 @@ Icons: [Codicons](https://github.com/microsoft/vscode-codicons) by Microsoft, li
 The logos on the home site's profile links are drawings from
 [Bootstrap Icons](https://icons.getbootstrap.com), MIT license; the brands belong to their owners.
 
-SnipSpaces is not affiliated with GitHub or Microsoft. Privacy, Terms, Cookies and Licenses pages are part of
-the app.
+SnipSpaces is not affiliated with GitHub or Microsoft. The Privacy, Terms, Cookies, Licenses, Security and
+Contact pages are part of the home site (`apps/site`).
