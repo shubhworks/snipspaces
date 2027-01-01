@@ -12,6 +12,9 @@ const PAGES = [
   ['/contact', 'Talk to the developer'],
 ] as const;
 
+const sidewaysScroll = (page: Page) =>
+  page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+
 for (const [path, title] of PAGES) {
   test(`${path} is readable, fits small and wide screens, and passes axe`, async ({
     page,
@@ -23,12 +26,17 @@ for (const [path, title] of PAGES) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(path);
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(title);
-      const extra = await page.evaluate(
-        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
-      );
-      expect(extra, `${width}px`).toBe(0);
+      expect(await sidewaysScroll(page), `${width}px`).toBe(0);
       await expectNoA11yViolations(page);
     }
+    // Linux fonts are wider than a Mac's, so a page can fit here and not there. Verdana is as wide.
+    await page.setViewportSize({ width: 320, height: 900 });
+    await page.evaluate(() => {
+      for (const element of document.querySelectorAll<HTMLElement>('main, main :not(code, pre)')) {
+        element.style.fontFamily = 'Verdana, sans-serif';
+      }
+    });
+    expect(await sidewaysScroll(page), '320px, wide font').toBe(0);
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
       'href',
       `https://snipspaces.dev${path}`,

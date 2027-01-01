@@ -552,6 +552,12 @@
     text-align: left;
     vertical-align: top;
   }
+  /* The narrowest phones: three columns need the room, more so with wide fonts. */
+  @media (max-width: 24rem) {
+    .prose-page :is(th, td) {
+      padding-inline: 0.5rem;
+    }
+  }
   .prose-page summary {
     cursor: pointer;
     padding: 0.3rem 0;
