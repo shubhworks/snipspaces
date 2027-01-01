@@ -418,6 +418,60 @@
     color: #c9ccd3;
   }
 
+  /* The developer: an editor window that turns toward the pointer, with notes floating above it. */
+  .portrait {
+    position: relative;
+    border: 1px solid #ffffff1f;
+    border-radius: 1rem;
+    background: #1e1e1e;
+    color: #d4d4d4;
+    transform-style: preserve-3d;
+    transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform 0.2s ease-out;
+    box-shadow:
+      0 40px 90px -40px #000,
+      0 0 90px -30px #007acc99;
+  }
+  .portrait .chip {
+    translate: 0 0 45px;
+  }
+  .link-tile {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    border: 1px solid var(--color-line);
+    border-radius: 0.8rem;
+    background: var(--color-panel);
+    padding: 0.8rem;
+    transition:
+      transform 0.2s ease,
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+  .link-tile:hover {
+    transform: translateY(-3px);
+    border-color: color-mix(in srgb, var(--glow) 65%, transparent);
+    box-shadow: 0 12px 36px -14px var(--glow);
+  }
+  .link-mark {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 0.6rem;
+    background: #ffffff0f;
+    color: var(--color-paper);
+  }
+  .link-arrow {
+    color: var(--color-muted);
+    transition: translate 0.2s ease;
+  }
+  .link-tile:hover .link-arrow {
+    color: var(--color-blue);
+    translate: 3px -3px;
+  }
+
   /* The path a request takes */
   .wire {
     position: relative;

@@ -61,14 +61,17 @@ SnipSpaces is open source under the [GNU AGPL v3.0](LICENSE) (version 3 only).
 Copyright (C) 2026 Shubhashish Chakraborty. If you change it and let others use your version over a network,
 you must offer them its source code.
 
-The name "SnipSpaces", its logo (`apps/web/public/brand/`) and the photos in `apps/web/public/team/` are **not**
-covered by this license. Please use your own name and logo for your own version.
+The name "SnipSpaces", its logo (`brand/`) and the developer's photos (`team/`), both under `apps/web/public/` and
+`apps/site/public/`, are **not** covered by this license. Please use your own name and logo for your own version.
 
 ## Attribution
 
 Icons: [Codicons](https://github.com/microsoft/vscode-codicons) by Microsoft, licensed
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). File type icons:
 [Material Icon Theme](https://github.com/material-extensions/vscode-material-icon-theme), MIT license.
+
+The logos on the home site's profile links are drawings from
+[Bootstrap Icons](https://icons.getbootstrap.com), MIT license; the brands belong to their owners.
 
 SnipSpaces is not affiliated with GitHub or Microsoft. Privacy, Terms, Cookies and Licenses pages are part of
 the app.

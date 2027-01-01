@@ -589,3 +589,16 @@ then `apps/site` is only built and tested: `wrangler.jsonc` still serves `apps/w
 
 Before the switch: move the legal and Security pages and `security.txt` to the site, decide how the contact form
 reaches the API, add the new OAuth callback address (D-077), and warn people about drafts.
+
+## D-081 Home page wording and the developer section (2027-01-02, chosen by the human)
+
+The headline is "The missing workspace for GitHub Gists." The page title says "GitHub Gist Manager", the words
+people search for. "Three steps" made way for a section about the developer, with their photo and links. The
+photo and logo copies in `apps/site/public/` are outside the code license, like the app's (README).
+
+## D-082 Logos on the developer's profile links (2027-01-02, asked for by the human)
+
+The home site's developer section shows the GitHub, LinkedIn, X and YouTube logos on the links to the
+developer's own profiles. GitHub's brand guidelines allow its mark as such a link, and not as a product's logo or
+recolored (brand.github.com/foundations/logo), so this is the one exception to "no GitHub logo". The drawings are
+from `bootstrap-icons` (MIT, build-time); its notice belongs on the licenses page when that moves to the site.

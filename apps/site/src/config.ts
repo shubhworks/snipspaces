@@ -12,6 +12,7 @@ export const PAGES_URL = import.meta.env.DEV ? 'https://snipspaces.dev' : '';
 export const SOURCE_URL = 'https://github.com/shubhworks/snipspaces';
 export const OWNER = 'Shubhashish Chakraborty';
 
-export const TITLE = 'SnipSpaces: a code editor workspace for GitHub Gists';
+// The title carries the words people search for; the headline on the page is the tagline.
+export const TITLE = 'SnipSpaces: GitHub Gist Manager with Folders and Search';
 export const DESCRIPTION =
-  'Organize GitHub Gists into folders, search inside every file and edit them in a real code editor. Free and open source. Your gists stay on GitHub.';
+  'The missing workspace for GitHub Gists: a free, open source gist manager with folders, full-text search and a code editor, right in your browser.';

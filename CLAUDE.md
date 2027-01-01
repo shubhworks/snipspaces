@@ -94,7 +94,7 @@ These are in the parent folder, next to this repo, and are not git-tracked. Do n
 
 ### Branding and legal
 
-- Product name: SnipSpaces. Do not use the GitHub logo, Octocat, the VS Code logo or the words "VS Code" / "Visual Studio Code" in UI, domain, repo name or marketing copy. "for GitHub Gists" as plain descriptive text is fine.
+- Product name: SnipSpaces. Do not use the GitHub logo, Octocat, the VS Code logo or the words "VS Code" / "Visual Studio Code" in UI, domain, repo name or marketing copy. "for GitHub Gists" as plain descriptive text is fine. One exception (D-082, the human's choice): the home site marks the link to the developer's own GitHub profile with the unaltered GitHub logo, as GitHub's brand guidelines allow. Nowhere else.
 - Footer states: "SnipSpaces is not affiliated with GitHub or Microsoft."
 - Public text (app, website, README, launch posts) must never say the server cannot see tokens or gists: both pass through it. Say they are not stored or logged.
 - The Privacy and Cookies pages describe what the code does. Change them in the same commit as anything that alters what is stored, logged or sent (D-064).

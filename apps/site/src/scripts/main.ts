@@ -74,14 +74,15 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches && !calm.matches) {
   });
 
   for (const card of findAll('[data-card]')) {
+    const turn = Number(card.dataset.tilt ?? 4); // degrees, side to side
     card.addEventListener('pointermove', (event) => {
       const box = card.getBoundingClientRect();
       const x = (event.clientX - box.left) / box.width;
       const y = (event.clientY - box.top) / box.height;
       card.style.setProperty('--x', `${String(x * 100)}%`);
       card.style.setProperty('--y', `${String(y * 100)}%`);
-      card.style.setProperty('--rx', `${((0.5 - y) * 4).toFixed(2)}deg`);
-      card.style.setProperty('--ry', `${((x - 0.5) * 4).toFixed(2)}deg`);
+      card.style.setProperty('--rx', `${((0.5 - y) * turn).toFixed(2)}deg`);
+      card.style.setProperty('--ry', `${((x - 0.5) * turn).toFixed(2)}deg`);
     });
     card.addEventListener('pointerleave', () => {
       card.style.removeProperty('--rx');

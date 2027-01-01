@@ -61,7 +61,7 @@ test('has no accessibility violations', async ({ page }) => {
 
 test('tells search engines what the page is', async ({ page, request }) => {
   await page.goto('/');
-  await expect(page).toHaveTitle(/GitHub Gists/);
+  await expect(page).toHaveTitle(/GitHub Gist Manager/);
   await expect(page.locator('h1')).toHaveCount(1);
   await expect(page.locator('h1')).toContainText('GitHub Gists');
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
@@ -80,6 +80,39 @@ test('tells search engines what the page is', async ({ page, request }) => {
     '<loc>https://snipspaces.dev/</loc>',
   );
   expect((await request.get('/nothing-here')).status()).toBe(404);
+});
+
+test('introduces the developer, with photo and links', async ({ page }) => {
+  await page.goto('/');
+  const section = page.locator('#developer');
+  await section.scrollIntoViewIfNeeded();
+  for (const [name, href] of [
+    [/^Website/, 'https://shubhashish.me'],
+    [/^GitHub/, 'https://github.com/Shubhashish-Chakraborty'],
+    [/^LinkedIn/, 'https://www.linkedin.com/in/Shubhashish-Chakraborty'],
+    [/^X/, 'https://x.com/__Shubhashish__'],
+    [/^YouTube/, 'https://youtube.com/@shubhdevs'],
+  ] as const) {
+    await expect(section.getByRole('link', { name })).toHaveAttribute('href', href);
+    await expect(section.getByRole('link', { name }).locator('svg')).toHaveCount(1);
+  }
+  const photo = section.getByRole('img', { name: /Shubhashish Chakraborty/ });
+  await expect
+    .poll(() => photo.evaluate((img: HTMLImageElement) => img.naturalWidth))
+    .toBeGreaterThan(0);
+});
+
+test('shows every developer handle in full', async ({ page }) => {
+  await page.goto('/');
+  for (const width of [320, 390, 768, 1024, 1280, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    const cut = await page
+      .locator('#developer .truncate')
+      .evaluateAll((els) =>
+        els.filter((el) => el.scrollWidth > el.clientWidth).map((el) => el.textContent),
+      );
+    expect(cut, `${width}px`).toEqual([]);
+  }
 });
 
 test('the workspace picture and its search respond', async ({ page }) => {

@@ -1,0 +1,111 @@
+---
+/** Who built it: a person to trust before signing in. */
+// Logos only mark links to the developer's own profiles, unaltered and in one color (D-082).
+import GitHubLogo from 'bootstrap-icons/icons/github.svg';
+import Globe from 'bootstrap-icons/icons/globe2.svg';
+import LinkedInLogo from 'bootstrap-icons/icons/linkedin.svg';
+import XLogo from 'bootstrap-icons/icons/twitter-x.svg';
+import YouTubeLogo from 'bootstrap-icons/icons/youtube.svg';
+import { DEVELOPER, type Network } from '../data/developer';
+
+const links = [
+  { label: 'Website' as const, handle: 'shubhashish.me', url: DEVELOPER.website },
+  ...DEVELOPER.links,
+];
+
+// Each link's logo, and the color of its glow under the pointer.
+const marks: Record<Network | 'Website', { Logo: typeof Globe; glow: string }> = {
+  Website: { Logo: Globe, glow: '#4aa3ff' },
+  GitHub: { Logo: GitHubLogo, glow: '#f4f4f5' },
+  LinkedIn: { Logo: LinkedInLogo, glow: '#0a66c2' },
+  X: { Logo: XLogo, glow: '#f4f4f5' },
+  YouTube: { Logo: YouTubeLogo, glow: '#ff0033' },
+};
+---
+
+<section id="developer" class="border-line border-b py-24 sm:py-32" data-section="Developer">
+  <div class="frame grid items-center gap-14 lg:grid-cols-[0.85fr_1fr] lg:gap-20">
+    <div class="mx-auto w-full max-w-sm px-2" data-reveal="stand">
+      <div class="portrait" data-card data-tilt="14">
+        <div class="flex items-center gap-3 rounded-t-2xl bg-[#2b2b2b] pl-3" aria-hidden="true">
+          <span class="flex gap-1.5">
+            <span class="size-2.5 rounded-full bg-[#ff5f57]"></span>
+            <span class="size-2.5 rounded-full bg-[#febc2e]"></span>
+            <span class="size-2.5 rounded-full bg-[#28c840]"></span>
+          </span>
+          <span class="border-blue border-t bg-[#1e1e1e] px-4 py-2 font-mono text-xs text-white">
+            shubhashish.ts
+          </span>
+        </div>
+        <img
+          class="block aspect-square w-full object-cover"
+          src={DEVELOPER.photo}
+          alt={`${DEVELOPER.name}, the developer of SnipSpaces`}
+          width="640"
+          height="640"
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="editor-code rounded-b-2xl px-4 py-3" aria-hidden="true">
+          <div>
+            <span class="tok-keyword">const</span> role = <span class="tok-string">'founder'</span>;
+          </div>
+          <div>
+            <span class="tok-call">ship</span>(<span class="tok-string">'SnipSpaces'</span>);
+            <span class="caret"></span>
+          </div>
+        </div>
+        <span class="chip top-16 -right-2 sm:-right-5" style="--speed:8s" aria-hidden="true">
+          <span class="text-[#3fb950]">●</span> Open source
+        </span>
+        <span class="chip bottom-28 -left-2 sm:-left-5" style="--speed:10s" aria-hidden="true">
+          <span class="text-blue">&lt;/&gt;</span> Built in India
+        </span>
+      </div>
+    </div>
+
+    <div data-reveal>
+      <p class="kicker">// developer</p>
+      <h2 class="display mt-3 text-4xl sm:text-5xl">
+        Meet the <span class="serif">developer</span>
+      </h2>
+      <h3 class="mt-8 text-2xl font-semibold">{DEVELOPER.name}</h3>
+      <p class="text-blue mt-1 font-mono text-sm">
+        {DEVELOPER.role} · {DEVELOPER.location}
+      </p>
+      <p class="text-muted mt-4 max-w-lg text-lg leading-relaxed">{DEVELOPER.bio}</p>
+
+      <ul class="mt-8 grid grid-cols-[repeat(auto-fill,minmax(min(100%,17rem),1fr))] gap-3">
+        {links.map((link, i) => {
+          const { Logo, glow } = marks[link.label];
+          return (
+            <li
+              class:list={['min-w-0', i === 0 && 'col-span-full']}
+              data-reveal
+              style={`--delay:${i * 80}ms`}
+            >
+              <a
+                class="link-tile"
+                style={`--glow:${glow}`}
+                href={link.url}
+                target="_blank"
+                rel="me noopener noreferrer"
+              >
+                <span class="link-mark">
+                  <Logo width="20" height="20" aria-hidden="true" />
+                </span>
+                <span class="min-w-0 flex-1">
+                  <span class="block font-semibold">{link.label}</span>
+                  <span class="text-muted block truncate font-mono text-xs">{link.handle}</span>
+                </span>
+                <span class="link-arrow" aria-hidden="true">
+                  ↗
+                </span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </div>
+</section>
